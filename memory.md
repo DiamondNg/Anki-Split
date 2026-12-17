@@ -80,6 +80,19 @@ Last updated: 2026-12-17
 - Reviews regenerated clean (no PowerShell encoding mojibake) with saved scripts `scripts/review_english_overlap.py` → `reviews/english_overlap_review.md` (today: 8 to review, 112 OK; PJ 6 Alt and SA 10 Alt now OK) and `scripts/review_suttacentral_english.py` → `reviews/suttacentral_english_check.md` (today: 313 checked, 302 identical, 10 differences + INTRO not found; remaining are conclusions, NP 30, PC 20, INTRO, FINAL 2).
 - SA 11 vs Santipada PDF: identical words; deck adds two colons ("vadeyya:", "vacanīyā:") not in the PDF. User said leave unchanged.
 
+## Full all-field audit of both decks (in progress 2026-12-17, report only, nothing changed yet)
+- Structure OK: 358/547 notes, 20 fields, 2 cards/note, no duplicate/empty noIDs, order contiguous, no tags; target all suspended.
+- Clone parity: 345 target clones byte-identical to source in every field EXCEPT `BI SK 11-20`: `Story`, `Vibhaṅga`, `Non-offence`, `P.Story`, `P.Vibhaṅga`, `P.Non-offence` are empty in target but populated in source. Not fixed.
+- Subnote joins: 228 checks, no new issues beyond known overlap-review items.
+- Audio refs: unchanged (source 5 missing Alt; target 10 missing), as listed above.
+- Santipada PDF vs Alt fields (single-rule notes): only real error = **PC 155 Alt English** has stray PDF page-break text appended after `[77]`: ` 73 Sikkhamānāya, bhikkhave, bhikkhuniyā aññātabbaṁ paripucchitabbaṁ paripañhitabbaṁ, ayaṁ tattha sāmīci.` Same in source `PC 147-156`, `PC` and target `BI PC 155`, `BI PC 147-156`, `BI PC` (6 notes). Not fixed, awaiting approval. False alarms: NP 14 (PDF footnote digit), SK pair notes (comparison artefact).
+- Anomaly scan: minor only. Space before comma `dosagāminiyo , na` in source `SA` (AltV + Pali) and target `BI SA 17.6`; `&nbsp;` in PC 36 Pali and in several Alt fields; straight quotes in `AS 1-7` Alt English and `Leader's invitation` (intended).
+- Story fields vs current bilara (229 source single-rule notes): PJ 1–4 story fields are the **Bhikkhu** text (`pli-tv-bu-vb-pj1..4`, exact match), because bilara `pli-tv-bi-vb-pj1..4` has no story text; user to decide. bilara has no bhikkhunī vibhaṅga files for SA 7–9, NP 13–30, PC 97–166 (PC 91–93 is one combined file); confirmed on GitHub `published`, so those can't be checked against bi-vb (74 notes per field unverifiable). Pali fields mostly exact (P.Non-offence 137, P.Vibhaṅga 133, P.Story 102 exact). English fields mostly small wording drift from an older bilara snapshot (deck has extra "definitions" heading words in ~130 Vibhaṅga; "nuns dwelling place"→"nunnery", "pleasure house"→"gallery", "girls"→"women", "can"→"could", "'ll"→"will", etc.). Outputs: `%TEMP%\opencode\story_audit_source*.txt`, script `audit_story_source.py`.
+- Still to do before final report: summarize story drift; check composite/range Alt fields for other page-break artefacts; refresh dump; then report to user.
+
+## Audio file restore (2026-12-17)
+- User accidentally overwrote `Bi_SK.mp3` in `H:\My Drive\Pātimokkha audio\Ayya Sudinna - Bhikkhuni Patimokkha\08 Sekhiya - Ayya Sudinna` (folder then had a new `Bi_SK_1_2.mp3`, 59,547 bytes, 10:19 PM). Restored `Bi_SK.mp3` from collection.media (2,793,901 bytes, MD5 1F97B5EFCB165C539EA243592B55F9BA, verified). `Bi_SK_1_2.mp3` left untouched.
+
 ## Open items
 - Test deck-options preset `__AnkiSplit Probe Test config` is gone (verified 2026-12-17).
 - User approved removing SA 10.6 / SA 14.4 (already absent from For Bhikkhunī deck).
