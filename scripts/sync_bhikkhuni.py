@@ -108,6 +108,8 @@ def recompose_sk(source, target):
                 'Pali':                pm.get(n, ''),
                 'alt_full':            am.get(n, {}).get('full', ''),
                 'alt_text':            am.get(n, {}).get('text', ''),
+                # Santipada group-ending phrase after rules 26/56/72/75 (Alt Pali only)
+                'alt_ending':          am.get(n, {}).get('ending', ''),
                 'English':             em.get(n, ''),
                 'Alternative English': aem.get(n, ''),
             }
@@ -135,6 +137,8 @@ def recompose_sk(source, target):
                 full = rd[n].get('alt_full', '')
                 if full:
                     alt_parts.append(full)
+                if rd[n].get('alt_ending'):
+                    alt_parts.append(rd[n]['alt_ending'])
         if b == 75 and concl and concl.get('Alternative version'):
             alt_parts.append(concl['Alternative version'])
         result['Alternative version'] = '<br><br>'.join(alt_parts)
@@ -142,14 +146,17 @@ def recompose_sk(source, target):
 
     def individual(n):
         r = rd[n]
-        return {'Pali': r['Pali'], 'Alternative version': r['alt_text'],
+        alt = r['alt_text'] + (f"<br><br>{r['alt_ending']}" if r.get('alt_ending') else '')
+        return {'Pali': r['Pali'], 'Alternative version': alt,
                 'English': r['English'], 'Alternative English': r['Alternative English']}
 
     def pair(n, n2):
         r1, r2 = rd[n], rd[n2]
         return {
             'Pali':                f"{n}. {r1['Pali']}<br><br>{n2}. {r2['Pali']}",
-            'Alternative version': f"{r1['alt_full']}<br><br>{r2['alt_full']}",
+            'Alternative version': '<br><br>'.join(x for x in (
+                r1['alt_full'], r1.get('alt_ending', ''),
+                r2['alt_full'], r2.get('alt_ending', '')) if x),
             'English':             f"{n}. {r1['English']}<br><br>{n2}. {r2['English']}",
             'Alternative English': f"{n}. {r1['Alternative English']}<br><br>{n2}. {r2['Alternative English']}",
         }

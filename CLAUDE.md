@@ -54,6 +54,13 @@ Last updated: 2026-12-17
   - Initial render when autoplay allowed: Pali-En question auto-plays only the selected version; En-Pali answer auto-plays only the selected version; Pali-En answer initial reveal stays native-silent until toggle click; En-Pali question has no audio.
   - Both target deck configs currently have `autoplay: true`, `replayq: true` (`Bhikkhuni P chanting`, `Totally not doing`).
 
+## Terminology and working rules (user's instructions, 2026-12-17)
+- Call the decks **"Bhikkhunī Pātimokkha deck"** (= `Pali Bhikkhunī Patimokkha Memorizing`, the master; scripts call it SOURCE) and **"For Bhikkhunī deck"** (= `Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī`; scripts call it TARGET). Use these two names consistently with the user; don't say "live deck".
+- Always read deck data directly via AnkiConnect. Don't rely on the Excel/CSV/txt exports or old .py files in the H: folder (mostly Aug–Sep 2026, outdated); check file dates if they're used at all.
+- Santipada text = `Bhikkhuni-Patimokkha-Fourth-Edition_Pali-and-English-International-Edition-by-FoEBT-4-August-2019.pdf` in the H: folder (the "(2)" copy has identical text). Extract with `C:\texlive\2026\bin\windows\pdftotext.exe -enc UTF-8`. The `Alternative version` / `Alternative English` fields follow it; the `English` field follows SuttaCentral Brahmali `pli-tv-bi-pm`.
+- SuttaCentral checks: English only, report only, run any change by the user first.
+- Don't unsuspend anything. The user records the missing audio themselves.
+
 ## Deck structure / split project (reviewed 2026-12-17)
 - Source repo files downloaded to `source_repo/` (from GitHub DiamondNg/Pali-TTS-for-Andriod): `BiPv7.xlsx`, `BiPv8.xlsx`, `update_bip.py`, its `CLAUDE.md`, both deck `.txt` exports; `live_decks_snapshot.json` = live AnkiConnect dump of both decks.
 - Scripts + notes live in `H:\Other computers\My laptop\ngxin\Documents\Buddhist Stuffs\Bhikkhunī Pātimokkha` (older Mac copies from Sep 30): `clone_deck.py` (source→target, noID `BI VIN PAT X`→`BI VIN PAT BI X`), `split_deck.py` + `split_keys.py` (subnotes matching Bhikkhu "Pali Patimokkha Memorizing Simple" splits; Story/Vibhaṅga from bilara-data `pli-tv-bi-vb`), `sync_bhikkhuni.py` (source→target for 1:1 notes, not subnotes), `CONTEXT_JOB2_SPLIT_FIXES.md`, `SPLIT_REVIEW_*.md`. Scripts use AnkiConnect port 8765 (here it is 8766).
@@ -65,6 +72,11 @@ Last updated: 2026-12-17
 - Done 2026-12-17: removed "taṁ" from "bhikkhuniyā taṁ paṭiggahetabbaṁ" in Pali of source NP 11-20 + NP (composites) and target NP 15, NP 15.2, NP 11-20, NP. Source NP 15 was already fixed by user. Backup of old values: `backups/np15_tam_before.json`. Source NP 15's Alt version never had it.
 - Source→target updater = `sync_bhikkhuni.py` (copy in `scripts/`, port changed to 8766, also split_deck/split_keys/clone_deck in `scripts/` and `source_repo/update_bip.py`; originals in H: untouched). It syncs 1:1 clones only (not split subnotes) and its SK recompose step would rewrite Alternative English on 12 SK combined notes with whitespace-only changes — not pushed.
 
+- Done 2026-12-17: Sekhiya group-ending phrases in Alt Pali (Santipada): `Chabbīsati-sāruppā` after SK 26, `Samatiṁsa-bhojana-paṭisaṁyuttā` after 56, `Soḷasa-dhammadesana-paṭisaṁyuttā` after 72, `Tayo pakiṇṇakā` after 75. Bhikkhunī Pātimokkha deck already had them (SK 21-26, 56-60, 71-75, SK). For Bhikkhunī deck was missing them in SK 26, 56, 72, 75, 21-30, 51-60, 61-75 → added (`<br><br>` + phrase after the rule; backup `backups/sk_endings_before.json`). Cause: `_parse_sk_alt` in `scripts/split_deck.py` dropped un-numbered segments; fixed (stores them as `ending`), and `scripts/sync_bhikkhuni.py` `recompose_sk` now appends them in individual/pair/range notes. Verified: re-running recompose shows no Alt-version differences left.
+- SA 11 vs Santipada PDF: identical words; deck adds two colons ("vadeyya:", "vacanīyā:") not in the PDF.
+- Reviews written (for the user to read): `reviews/english_overlap_review.md` (11 subnote groups where English/Alt English don't add up; 109 OK), `reviews/suttacentral_english_check.md` (21 of 313 Bhikkhunī Pātimokkha deck rule notes differ from SuttaCentral Brahmali English, e.g. SA 7–9 missing "then that nun too has committed an immediate … sending away and", SA 11 "lost a legal case" vs SC "had a legal issue decided against her", conclusions wording; NP 30 / PC 20 may be matching artefacts).
+
 ## Open items
 - Test deck-options preset `__AnkiSplit Probe Test config` is gone (verified 2026-12-17).
-- Pending user decisions: English overlaps in split subnotes (NP 25, PC 127, PC 138, PJ 5, PJ 8, SA 2, SA 4; Alt English PJ 5, SA 4), SA 10.6/14.4, SuttaCentral diffs (re-check against new bilara-data), unsuspending target deck, missing audio (5 Alt Pali, 5 Sekhiya combined).
+- Waiting on the user: review `reviews/english_overlap_review.md` (some overlap is intended) and `reviews/suttacentral_english_check.md`; decide on SA 10.6/14.4; SA 11 colons. No unsuspending. Audio: user records.
+- Pair notes SK 1 2 … SK 23 24 in For Bhikkhunī deck: Alternative English of the second rule is empty ("2." with no text), because the source keeps go/sit pairs collapsed. Not yet raised with the user.

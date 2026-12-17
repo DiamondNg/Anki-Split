@@ -436,12 +436,22 @@ def _parse_sk_alt(text):
       17 → "I will not go swinging the arms …"
       18 → "I will not sit swinging the arms …"
     Rules without this pattern are returned as-is.
+
+    Group-ending phrases (Santipada: 'Chabbīsati-sāruppā' after 26,
+    'Samatiṁsa-bhojana-paṭisaṁyuttā' after 56, 'Soḷasa-dhammadesana-paṭisaṁyuttā'
+    after 72, 'Tayo pakiṇṇakā' after 75) are un-numbered segments. They are
+    attached to the preceding rule as out[n]['ending'] so they are not lost.
     """
     if not text:
         return {}
     out = {}
+    last_rule = None
     for seg in re.split(r'\s*<br><br>\s*', text.strip()):
         seg = seg.strip()
+        if seg and last_rule is not None and not re.match(r'^\d+\.', seg):
+            prev = out[last_rule].get('ending', '')
+            out[last_rule]['ending'] = (prev + '<br><br>' + seg) if prev else seg
+            continue
         m = re.match(r'^(\d+)\.\s+\{([^}]+)\}\s*(.*)', seg, re.DOTALL)
         if m:
             rule_n = int(m.group(1))
@@ -458,12 +468,15 @@ def _parse_sk_alt(text):
                 text_n1 = body[:pm.start()] + v2 + body[pm.end()]
                 full_n1 = f"{rule_n + 1}. {{{name}}} {text_n1}"
                 out[rule_n + 1] = {'name': name, 'text': text_n1, 'full': full_n1}
+                last_rule = rule_n + 1
             else:
                 out[rule_n] = {'name': name, 'text': body, 'full': seg}
+                last_rule = rule_n
             continue
         m2 = re.match(r'^(\d+)\.\s+(.+)$', seg, re.DOTALL)
         if m2:
             out[int(m2.group(1))] = {'name': '', 'text': m2.group(2).strip(), 'full': seg}
+            last_rule = int(m2.group(1))
     return out
 
 def _first_range_noid_of_vagga(vagga_start, vagga_end, range_noid_map):
