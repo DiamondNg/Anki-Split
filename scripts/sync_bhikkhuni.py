@@ -84,6 +84,15 @@ def excluded(noid):
 # ==========================================
 # SK RECOMPOSITION
 # ==========================================
+def _pair_alt_eng_first(text):
+    """First (odd-numbered) rule's Alternative English: keep the primary option."""
+    if not text:
+        return ''
+    t = text.replace('lower robe {upper robe}', 'lower robe')
+    t = t.replace('go {sit}', 'go')
+    return t
+
+
 def _pair_alt_eng_second(text):
     """Expand the collapsed go/sit pair in a source Alternative English entry
     into the second (even-numbered) rule's text.
@@ -168,6 +177,7 @@ def recompose_sk(source, target):
 
     def pair(n, n2):
         r1, r2 = rd[n], rd[n2]
+        ae1 = _pair_alt_eng_first(r1['Alternative English'])
         ae2 = r2['Alternative English'] or _pair_alt_eng_second(r1['Alternative English'])
         return {
             'Pali':                f"{n}. {r1['Pali']}<br><br>{n2}. {r2['Pali']}",
@@ -175,7 +185,7 @@ def recompose_sk(source, target):
                 r1['alt_full'], r1.get('alt_ending', ''),
                 r2['alt_full'], r2.get('alt_ending', '')) if x),
             'English':             f"{n}. {r1['English']}<br><br>{n2}. {r2['English']}",
-            'Alternative English': f"{n}. {r1['Alternative English']}<br><br>{n2}. {ae2}",
+            'Alternative English': f"{n}. {ae1}<br><br>{n2}. {ae2}",
         }
 
     updates = []

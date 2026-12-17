@@ -5,7 +5,7 @@ Generated directly from Anki (AnkiConnect). For each split rule: does the Englis
 - **REVIEW** = words repeated across subnotes, or missing/extra. Full text shown below. Some repetition is intended (English word order differs from Pāli).
 - "Origin": *split* = subnote made by split_deck.py; *clone* = subnote copied 1:1 from the Bhikkhunī Pātimokkha deck.
 
-## Summary: 10 to review, 110 OK
+## Summary: 8 to review, 112 OK
 
 | Rule | Field | Status | Origin | Subnotes |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Generated directly from Anki (AnkiConnect). For each split rule: does the Englis
 | PJ 5 | English | **REVIEW** | clone | 2 |
 | PJ 5 | Alternative English | **REVIEW** | clone | 2 |
 | PJ 6 | English | OK | clone | 3 |
-| PJ 6 | Alternative English | **REVIEW** | clone | 3 |
+| PJ 6 | Alternative English | OK | clone | 3 |
 | PJ 7 | English | OK | clone | 4 |
 | PJ 7 | Alternative English | OK | clone | 4 |
 | PJ 8 | English | OK | clone | 3 |
@@ -42,7 +42,7 @@ Generated directly from Anki (AnkiConnect). For each split rule: does the Englis
 | SA 9 | English | OK | split | 2 |
 | SA 9 | Alternative English | OK | split | 2 |
 | SA 10 | English | OK | clone | 5 |
-| SA 10 | Alternative English | **REVIEW** | clone | 5 |
+| SA 10 | Alternative English | OK | clone | 5 |
 | SA 11 | English | OK | clone | 3 |
 | SA 11 | Alternative English | OK | clone | 3 |
 | SA 12 | English | OK | clone | 3 |
@@ -151,18 +151,6 @@ Generated directly from Anki (AnkiConnect). For each split rule: does the Englis
 **Repeated / extra in subnotes:** “rubbing up against taking hold of touching or fondling her below the collar-bone and above the circle of the knees”
 
 ---
-## PJ 6 — Alternative English  (3 subnotes, origin: clone)
-
-**Whole rule:** {-concealer of faults} Should any bhikkhunī, knowing that (another) bhikkhunī has fallen into an act (entailing) defeat, neither accuse her herself nor inform the group, and then—whether she (the other bhikkhunī) is still alive or has died, has been expelled or gone over to another sect—if she (this bhikkhunī) should say, “Even before, Venerables, I knew of this bhikkhunī that ‘This sister is of such-and-such a sort,’ and I didn’t accuse her myself nor did I inform the group,” then she also is defeated and no longer in communion for being “one who concealed a fault.” [See Bhikkhus’ Pācittiya 64]
-
-- **PJ 6.1:** {-concealer of faults} Should any bhikkhunī, knowing that (another) bhikkhunī has fallen into an act (entailing) defeat, neither accuse her herself nor inform the group,
-- **PJ 6.2:** and then—whether she (the other bhikkhunī) is still alive or has died, has been expelled or gone over to another sect—if she (this bhikkhunī) should say, “Even before, Venerables, I knew of this bhikkhunī that ‘This sister is of such-and-such a sort,'
-- **PJ 6.3:** and I didn’t accuse her myself nor did I inform the group,” then she also is defeated and no longer in communion for being “one who concealed a fault.” [See Bhikkhus’ Pācittiya 64]
-
-**Repeated / extra in subnotes:** “'”
-**In whole rule but missing from subnotes:** “’”
-
----
 ## SA 2 — English  (2 subnotes, origin: clone)
 
 **Whole rule:** If a nun, without getting permission from the king or the Sangha or a community or an association or a society, knowingly gives the full admission to a female criminal who is known as sentenced to death, then, except when it is allowable, that nun too has committed an immediate offense entailing sending away and suspension.
@@ -191,20 +179,6 @@ Generated directly from Anki (AnkiConnect). For each split rule: does the Englis
 - **SA 4.2:** — without having obtained permission from the Saṅgha who performed the act, without knowing the desire of the group—restore (a bhikkhunī whom a Saṅgha acting in harmony, in line with the Dhamma, in line with the Vinaya, in line with the teacher’s instructions, has suspended:) this bhikkhunī, also, as soon as she has fallen into the first act of offence, is to be (temporarily) excluded, and it entails initial and subsequent meetings of the Saṅgha.
 
 **Repeated / extra in subnotes:** “without having obtained permission from the saṅgha who performed the act without knowing the desire of the group restore a bhikkhunī whom a saṅgha acting in harmony in line with the dhamma in line with the vinaya in line with the teacher’s instructions has suspended”
-
----
-## SA 10 — Alternative English  (5 subnotes, origin: clone)
-
-**Whole rule:** {-repudiating the training} Should any bhikkhunī, angry and displeased, say, “I repudiate the Buddha, I repudiate the Dhamma, I repudiate the Saṅgha, I repudiate the Training. Since when were the Sakyan- daughter contemplatives the only contemplatives? There are other contemplatives who are conscientious, scrupulous, and desirous of training. I will practice the monastic life in their company,” the bhikkhunīs should admonish her thus: “Venerable, don’t—angry and displeased—say, ‘I repudiate the Buddha, I repudiate the Dhamma, I repudiate the Saṅgha, I repudiate the Training. Since when were the Sakyan-daughter contemplatives the only contemplatives? There are other contemplatives who are conscientious, scrupulous, and desirous of training. I will practice the monastic life in their company.’ Take delight, Venerable. The Dhamma is well-expounded. Follow the monastic life for the right ending of suffering.” And should that bhikkhunī, admonished thus by the bhikkhunīs, persist as before, the bhikkhunīs are to rebuke her up to three times so as to desist. If while being rebuked up to three times she desists, that is good. If she does not desist, then this bhikkhunī, also, as soon as she has fallen into the third act of offence, is to be (temporarily) excluded, and it entails initial and subsequent meetings of the Saṅgha.
-
-- **SA 10.1:** {-repudiating the training} Should any bhikkhunī, angry and displeased, say, “I repudiate the Buddha, I repudiate the Dhamma, I repudiate the Saṅgha, I repudiate the Training. Since when were the Sakyan-daughter contemplatives the only contemplatives?
-- **SA 10.2:** There are other contemplatives who are conscientious, scrupulous, and desirous of training. I will practice the monastic life in their company,”
-- **SA 10.3:** the bhikkhunīs should admonish her thus: “Venerable, don’t—angry and displeased—say, ‘I repudiate the Buddha, I repudiate the Dhamma, I repudiate the Saṅgha, I repudiate the Training. Since when were the Sakyan-daughter contemplatives the only contemplatives? There are other contemplatives who are conscientious, scrupulous, and desirous of training. I will practice the monastic life in their company.’
-- **SA 10.4:** Take delight, Venerable. The Dhamma is well-expounded. Follow the monastic life for the right ending of suffering.”
-- **SA 10.5:** And should that bhikkhunī, admonished thus by the bhikkhunīs, persist as before, the bhikkhunīs are to rebuke her up to three times so as to desist. If while being rebuked up to three times she desists, that is good. If she does not desist, then this bhikkhunī, also, as soon as she has fallen into the third act of offence, is to be (temporarily) excluded, and it entails initial and subsequent meetings of the Saṅgha.
-
-**Repeated / extra in subnotes:** “sakyan-daughter”
-**In whole rule but missing from subnotes:** “sakyan- daughter”
 
 ---
 ## NP 25 — English  (2 subnotes, origin: split)
