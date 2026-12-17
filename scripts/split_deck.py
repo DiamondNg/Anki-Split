@@ -425,6 +425,14 @@ def _parse_sk_numbered(text):
             out[int(m.group(1))] = m.group(2).strip()
     return out
 
+def _pair_alt_eng_second(text):
+    """Second (even-numbered) rule's Alternative English from a collapsed pair entry."""
+    if not text:
+        return ''
+    t = text.replace('lower robe {upper robe}', 'upper robe')
+    t = t.replace('go {sit}', 'sit')
+    return t
+
 def _parse_sk_alt(text):
     """Parse the Alternative version field of a source SK range note.
 
@@ -526,6 +534,7 @@ def process_sk(simple, target, note_to_deck):
     created_pairs = 0
     created_indiv = 0
 
+    pair_alt_eng_second = _pair_alt_eng_second
     for n in range(1, 76):
         if n not in rule_data:
             continue
@@ -550,7 +559,8 @@ def process_sk(simple, target, note_to_deck):
             r1, r2 = rule_data[n], rule_data[n2]
             pali  = f"{n}. {r1['Pali']}<br><br>{n2}. {r2['Pali']}"   if r1['Pali'] or r2['Pali'] else ''
             eng   = f"{n}. {r1['English']}<br><br>{n2}. {r2['English']}" if r1['English'] or r2['English'] else ''
-            ae    = f"{n}. {r1['Alternative English']}<br><br>{n2}. {r2['Alternative English']}" if r1['Alternative English'] or r2['Alternative English'] else ''
+            ae2   = r2['Alternative English'] or pair_alt_eng_second(r1['Alternative English'])
+            ae    = f"{n}. {r1['Alternative English']}<br><br>{n2}. {ae2}" if r1['Alternative English'] or ae2 else ''
             alt_parts = [x for x in [r1['alt_full'], r2['alt_full']] if x]
             alt   = '<br><br>'.join(alt_parts)
 

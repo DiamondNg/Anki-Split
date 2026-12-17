@@ -84,6 +84,22 @@ def excluded(noid):
 # ==========================================
 # SK RECOMPOSITION
 # ==========================================
+def _pair_alt_eng_second(text):
+    """Expand the collapsed go/sit pair in a source Alternative English entry
+    into the second (even-numbered) rule's text.
+
+    Source SK range notes collapse pairs onto the odd rule, e.g.
+      1. ... I will wear the lower robe {upper robe} wrapped evenly all around ...
+      3. {-being well covered} I will go {sit} well covered in inhabited areas ...
+    The even rule is the second option: upper robe / sit.
+    """
+    if not text:
+        return ''
+    t = text.replace('lower robe {upper robe}', 'upper robe')
+    t = t.replace('go {sit}', 'sit')
+    return t
+
+
 def recompose_sk(source, target):
     """Rebuild the target's SK composites / individuals / pairs from the SOURCE
     SK range notes, so edits to a source range (e.g. SK 31-35) flow into the
@@ -152,13 +168,14 @@ def recompose_sk(source, target):
 
     def pair(n, n2):
         r1, r2 = rd[n], rd[n2]
+        ae2 = r2['Alternative English'] or _pair_alt_eng_second(r1['Alternative English'])
         return {
             'Pali':                f"{n}. {r1['Pali']}<br><br>{n2}. {r2['Pali']}",
             'Alternative version': '<br><br>'.join(x for x in (
                 r1['alt_full'], r1.get('alt_ending', ''),
                 r2['alt_full'], r2.get('alt_ending', '')) if x),
             'English':             f"{n}. {r1['English']}<br><br>{n2}. {r2['English']}",
-            'Alternative English': f"{n}. {r1['Alternative English']}<br><br>{n2}. {r2['Alternative English']}",
+            'Alternative English': f"{n}. {r1['Alternative English']}<br><br>{n2}. {ae2}",
         }
 
     updates = []
