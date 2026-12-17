@@ -1,0 +1,70 @@
+# Anki-Split Memory
+
+Last updated: 2026-12-17
+
+## Environment
+- Anki profile: `Paññādhammika`
+- Collection media folder: `C:\Users\ngxin\AppData\Roaming\Anki2\Paññādhammika\collection.media`
+- AnkiConnect endpoint: `http://127.0.0.1:8766` (note: port 8766, not the default 8765)
+- Source audio: `H:\My Drive\Pātimokkha audio`
+  - Alt Pali recordings: `Alt Pali - Bhikkhuni Patimokkha` (filename prefix `ABi_`)
+  - Ayya Sudinna recordings: `Ayya Sudinna - Bhikkhuni Patimokkha` (filename prefix `Bi_`)
+
+## Anki decks and note type
+- Target decks (no deck is named exactly "Pali Bhikkhuni patimokkha"):
+  - `Pali Bhikkhunī Patimokkha Memorizing` — 358 notes
+  - `Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī` — 547 notes
+- Note type: `Pali Sentences Bhikkhunī Pātimokkha`
+- Audio fields:
+  - `Audio_Sudinna` — references `Bi_*` files (Ayya Sudinna)
+  - `Alternative Sound` — references `ABi_*` files (Alt Pali)
+- Key text fields: `noID`, `Name of rule`, `Pali`, `Alternative version`, `Group`, `Vagga name`, `English`, `Alternative English`, etc.
+
+## Audio import and fixes completed
+- Dec 2026: Imported all MP3s from `H:\My Drive\Pātimokkha audio` into `collection.media` (1,115 MP3 files, 1,062 unique filenames). Non-MP3 files (e.g. `Renaming*.xlsx`) were not copied.
+- Renamed 53 misnamed Alt Pali files in `Alt Pali - Bhikkhuni Patimokkha\06 Pacittiya` from `Bi_PC_*.mp3` to `ABi_PC_*.mp3`.
+- Renamed 197 misnamed Ayya Sudinna files with suffixes `].mp3` or `]_.mp3` to clean `.mp3` filenames.
+- Re-copied the renamed files plus all 246 Ayya Sudinna `Bi_PC_*.mp3` files into `collection.media`.
+- Verified by MD5:
+  - All 246 `Bi_PC_*` in media match Ayya Sudinna's recordings.
+  - All 53 renamed `ABi_PC_*` match Alt Pali's recordings.
+  - All 197 renamed Ayya Sudinna files match source.
+- After fixes:
+  - `Pali Bhikkhunī Patimokkha Memorizing`: 711/716 audio refs resolve; 5 missing.
+  - `Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī`: 1,084/1,094 refs resolve; 10 missing.
+- Remaining genuinely absent audio (not present in source under any name):
+  - Alt Pali (missing in both decks): `ABi_AS-FINAL.mp3`, `ABi_PD_1.FULL.mp3`, `ABi_PJ.mp3`, `ABi_PJ_CONCL.mp3`, `ABi_PK-ND.mp3`
+  - Ayya Sudinna combined Sekhiya ranges (missing only in the "for Bhikkhunī" deck): `Bi_SK_0_10.mp3`, `Bi_SK_1_2.mp3`, `Bi_SK_3_4.mp3`, `Bi_SK_5_6.mp3`, `Bi_SK_15_16.mp3`
+- Collection media also has unrelated leftover/duplicate files: `ABi_PJ_3.1 (1).mp3`, `ABi_PJ_3.3 (1).mp3`, `ABi_PJ_6.1 (1).mp3`, `ABi_PD_1.mp3`, `Bi_PKND.mp3`.
+
+## Templates
+- Front template (Pali–English) saved at: `templates/front_pali_english.html` (synced to the final applied Pali-En Front; original is in `templates/original/`)
+- Dumped template state saved under `templates/`:
+  - `templates/original/` — original Anki templates before audio-switching edits.
+  - `templates/raw/` and `templates/updated/` — final applied templates: combined JSON plus individual HTML for `Pali-En`/`En-Pali` `Front`/`Back`, and note-type CSS.
+  - `templates/raw/deck_configs.json` — deck option backups.
+- Final template behavior:
+  - Physical toggle switches between `Modified Ayyā Sudinnā + Brahmāli` (Pali + `Audio_Sudinna`) and `Santipada` (`Alternative version` / fallback `Pali` + `Alternative Sound`).
+  - Persists version in `localStorage` key `ankiRuleVersion` (default `sudinna`).
+  - Text size selector persists in `localStorage` key `ankiMasterTextSize` (default `30px`) and sets CSS variable `--master-text-size`.
+  - Both toggles use anti-jump logic (`no-transition` class removed after 100 ms) and keyboard up/down support for the size selector.
+  - Autoplay-aware audio switching in all four card templates (`Pali-En` Front/Back, `En-Pali` Front/Back), applied to shared note type `Pali Sentences Bhikkhunī Pātimokkha`.
+  - Toggle click when Anki autoplay is allowed stops prior audio and immediately plays the selected version via that block's replay icon/`pycmd('play:q:N')` (Pali-En) or `play:a:N` (En-Pali Back).
+  - Autoplay allowed state is probed per render with a muted `new Audio(data:wav)` check; when Anki autoplay is off, toggle clicks do not auto-play (manual replay icon still works).
+  - Initial render when autoplay allowed: Pali-En question auto-plays only the selected version; En-Pali answer auto-plays only the selected version; Pali-En answer initial reveal stays native-silent until toggle click; En-Pali question has no audio.
+  - Both target deck configs currently have `autoplay: true`, `replayq: true` (`Bhikkhuni P chanting`, `Totally not doing`).
+
+## Deck structure / split project (reviewed 2026-12-17)
+- Source repo files downloaded to `source_repo/` (from GitHub DiamondNg/Pali-TTS-for-Andriod): `BiPv7.xlsx`, `BiPv8.xlsx`, `update_bip.py`, its `CLAUDE.md`, both deck `.txt` exports; `live_decks_snapshot.json` = live AnkiConnect dump of both decks.
+- Scripts + notes live in `H:\Other computers\My laptop\ngxin\Documents\Buddhist Stuffs\Bhikkhunī Pātimokkha` (older Mac copies from Sep 30): `clone_deck.py` (source→target, noID `BI VIN PAT X`→`BI VIN PAT BI X`), `split_deck.py` + `split_keys.py` (subnotes matching Bhikkhu "Pali Patimokkha Memorizing Simple" splits; Story/Vibhaṅga from bilara-data `pli-tv-bi-vb`), `sync_bhikkhuni.py` (source→target for 1:1 notes, not subnotes), `CONTEXT_JOB2_SPLIT_FIXES.md`, `SPLIT_REVIEW_*.md`. Scripts use AnkiConnect port 8765 (here it is 8766).
+- Live: source 358 notes (all active); target 547 notes = 345 1:1 clones + 202 split subnotes; all 1,094 target cards suspended. 13 source range notes (SK ranges, AS 1-7) were not cloned 1:1, they were replaced by subnotes.
+- GitHub exports = live (except source NP 15, where "taṁ" was removed on 2026-10-31 and not synced to target NP 15.x). H: exports are older and include SA 10.6 / SA 14.4, which are not in the live deck (no audio for them either).
+- Subnote text check: Pali splits rejoin correctly for all 58 split rules. English still looks duplicated/overlapping (needs a closer look) in NP 25, PC 127, PC 138, PJ 5, PJ 8, SA 2, SA 4; Alt English in PJ 5, SA 4. NOT a problem (checked 2026-12-17): empty `Alternative version` on a subnote just falls back to Pali on the card, and for PJ 5, PJ 6, SA 1, SA 11, PC 36 the subnotes join exactly to the parent's Alternative version.
+- bilara-data local `published` was at 8dbbd00 (2026-05-01), 1,739 commits behind; user is updating it themselves. Slow on Google Drive, so a fresh shallow clone was made at `C:\bilara-data` (branch `published`, commit 654114e5, 2026-12-16; `git clone --depth 1`, refresh by re-cloning). The old Drive copy was left half-pulled; don't run git status there.
+
+- Done 2026-12-17: removed "taṁ" from "bhikkhuniyā taṁ paṭiggahetabbaṁ" in Pali of source NP 11-20 + NP (composites) and target NP 15, NP 15.2, NP 11-20, NP. Source NP 15 was already fixed by user. Backup of old values: `backups/np15_tam_before.json`. Source NP 15's Alt version never had it.
+- Source→target updater = `sync_bhikkhuni.py` (copy in `scripts/`, port changed to 8766, also split_deck/split_keys/clone_deck in `scripts/` and `source_repo/update_bip.py`; originals in H: untouched). It syncs 1:1 clones only (not split subnotes) and its SK recompose step would rewrite Alternative English on 12 SK combined notes with whitespace-only changes — not pushed.
+
+## Open items
+- Test deck-options preset `__AnkiSplit Probe Test config` is gone (verified 2026-12-17).
+- Pending user decisions: English overlaps in split subnotes (NP 25, PC 127, PC 138, PJ 5, PJ 8, SA 2, SA 4; Alt English PJ 5, SA 4), SA 10.6/14.4, SuttaCentral diffs (re-check against new bilara-data), unsuspending target deck, missing audio (5 Alt Pali, 5 Sekhiya combined).

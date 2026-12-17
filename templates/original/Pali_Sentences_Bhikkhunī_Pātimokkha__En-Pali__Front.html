@@ -1,0 +1,136 @@
+<style>
+  /* Prevents visual jumping on load */
+  .no-transition, .no-transition .pt-slider {
+      transition: none !important;
+  }
+  /* Styles for the multi-line button */
+  .pt-btn-multi {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      line-height: 1.1;
+  }
+  .pt-btn-multi .btn-main {
+      font-size: 0.85em; 
+      font-weight: bold;
+  }
+  .pt-btn-multi .btn-sub {
+      font-size: 0.65em;
+      font-weight: normal;
+      opacity: 0.85;
+  }
+</style>
+
+<div class='noid'>{{noID}}</div>
+<div class='group'>{{Group}} | {{Vagga name}}</div>
+{{#Name of rule}}
+<div class='verse-name-top'>{{Name of rule}}</div>
+{{/Name of rule}}
+
+<!-- Physical Sliding Switch: Sudinna vs Santipada -->
+<div class="physical-toggle no-transition" id="versionToggle">
+  <div class="pt-slider"></div>
+  <button class="pt-btn pt-btn-multi" onclick="setVersion('sudinna')">
+    <span class="btn-main">Modified Ayyā Sudinnā + Brahmāli</span>
+    <span class="btn-sub">based on PTS</span>
+  </button>
+  <button class="pt-btn pt-btn-multi" onclick="setVersion('santipada')">
+    <span class="btn-main">Santipada</span>
+  </button>
+</div>
+
+<!-- Anti-Jump Script (Must remain immediately below the toggle) -->
+<script>
+  (function(){
+    var savedVersion = localStorage.getItem("ankiRuleVersion") || 'sudinna';
+    var t = document.getElementById("versionToggle");
+    if(t) {
+      t.setAttribute('data-state', savedVersion);
+      setTimeout(function(){ t.classList.remove("no-transition"); }, 100);
+    }
+  })();
+</script>
+
+<div class="card-grid-container">
+  <!-- Size selection box positioned in the middle above English text -->
+  <div class="size-selector-wrapper" style="text-align: center; margin-bottom: 12px;">
+    <select id="textSizeSelect" onchange="changeMasterSize()">
+      <option value="11px">Super Small</option>
+      <option value="15px">Extra Small</option>
+      <option value="20px">Small</option>
+      <option value="25px">Medium</option>
+      <option value="30px" selected>Normal</option>
+      <option value="36px">Large</option>
+      <option value="42px">Extra Large</option>
+      <option value="50px">Super Large</option>
+    </select>
+  </div>
+
+  <div style="width: 100%; display: block;">
+    <!-- SUDINNA: English -->
+    <div id="sudinna-front" class="version-block" style="display:none;">
+      <div class="senglish" style="padding: 0; margin: 0;">{{English}}</div>
+    </div>
+    
+    <!-- SANTIPADA: Alternative English (with fallback) -->
+    <div id="santipada-front" class="version-block" style="display:none;">
+      <div class="senglish" style="padding: 0; margin: 0;">
+        {{#Alternative English}}{{Alternative English}}{{/Alternative English}}
+        {{^Alternative English}}{{English}}{{/Alternative English}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var sizeSelect = document.getElementById("textSizeSelect");
+  if (!sizeSelect) return;
+  function applySize(size) {
+    document.documentElement.style.setProperty('--master-text-size', size);
+    var cardEl = document.querySelector('.card');
+    if (cardEl) cardEl.style.setProperty('--master-text-size', size);
+  }
+  window.changeMasterSize = function() {
+    var selectedSize = sizeSelect.value;
+    localStorage.setItem("ankiMasterTextSize", selectedSize);
+    applySize(selectedSize);
+  };
+  var savedSize = localStorage.getItem("ankiMasterTextSize");
+  if (savedSize) {
+    sizeSelect.value = savedSize;
+    applySize(savedSize);
+  } else applySize("30px");
+
+  sizeSelect.addEventListener('keydown', function(e) {
+    if (e.keyCode === 38 || e.keyCode === 40) { 
+      e.preventDefault(); 
+      let currentIndex = sizeSelect.selectedIndex;
+      if (e.keyCode === 38 && currentIndex > 0) sizeSelect.selectedIndex = currentIndex - 1;
+      else if (e.keyCode === 40 && currentIndex < sizeSelect.options.length - 1) sizeSelect.selectedIndex = currentIndex + 1;
+      window.changeMasterSize();
+      sizeSelect.blur(); sizeSelect.focus();
+    }
+  });
+  sizeSelect.addEventListener('touchstart', function(e) { e.stopPropagation(); });
+  sizeSelect.addEventListener('touchend', function(e) { e.stopPropagation(); });
+  sizeSelect.addEventListener('mousedown', function(e) { e.stopPropagation(); });
+})();
+
+(function() {
+  window.setVersion = function(version) {
+    localStorage.setItem("ankiRuleVersion", version);
+    var toggleContainer = document.getElementById("versionToggle");
+    if (toggleContainer) toggleContainer.setAttribute('data-state', version);
+    
+    var sf = document.getElementById("sudinna-front");
+    if (sf) sf.style.display = (version === 'sudinna') ? 'block' : 'none';
+    
+    var saf = document.getElementById("santipada-front");
+    if (saf) saf.style.display = (version === 'santipada') ? 'block' : 'none';
+  };
+  var savedVersion = localStorage.getItem("ankiRuleVersion") || 'sudinna';
+  setVersion(savedVersion);
+})();
+</script>

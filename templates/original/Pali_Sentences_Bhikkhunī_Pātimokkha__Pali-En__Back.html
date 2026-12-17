@@ -1,0 +1,183 @@
+<div class="front">{{FrontSide}}</div>
+<hr id="answer">
+
+<!-- SUDINNA ENGLISH -->
+<div id="sudinna-back" class="version-block" style="display:none;">
+  <div class="senglish">{{English}}</div>
+</div>
+<!-- SANTIPADA ENGLISH -->
+<div id="santipada-back" class="version-block" style="display:none;">
+  <div class="senglish">
+    {{#Alternative English}}{{Alternative English}}{{/Alternative English}}
+    {{^Alternative English}}{{English}}{{/Alternative English}}
+  </div>
+</div>
+
+<hr>
+
+<!-- Action Bar (Conditionally renders buttons only if fields are not empty) -->
+<div class="action-bar" id="actionBar">
+  {{#Bhikkhu_rule_match}}<button id="bhikkhu-toggle-btn" class="toggle-btn">Bhikkhu Rule</button>{{/Bhikkhu_rule_match}}
+  {{^Bhikkhu_rule_match}}{{#Differences_from_Bhikkhu}}<button id="bhikkhu-toggle-btn" class="toggle-btn">Bhikkhu Rule</button>{{/Differences_from_Bhikkhu}}{{/Bhikkhu_rule_match}}
+
+  {{#Story}}<button id="story-toggle-btn" class="toggle-btn bilingual-btn">Origin Story</button>{{/Story}}
+  {{^Story}}{{#P.Story}}<button id="story-toggle-btn" class="toggle-btn bilingual-btn">Origin Story</button>{{/P.Story}}{{/Story}}
+
+  {{#Vibhaṅga}}<button id="vibhanga-toggle-btn" class="toggle-btn bilingual-btn">Vibhaṅga</button>{{/Vibhaṅga}}
+  {{^Vibhaṅga}}{{#P.Vibhaṅga}}<button id="vibhanga-toggle-btn" class="toggle-btn bilingual-btn">Vibhaṅga</button>{{/P.Vibhaṅga}}{{/Vibhaṅga}}
+
+  {{#Non-offence}}<button id="nonoffence-toggle-btn" class="toggle-btn bilingual-btn">Non-offence</button>{{/Non-offence}}
+  {{^Non-offence}}{{#P.Non-offence}}<button id="nonoffence-toggle-btn" class="toggle-btn bilingual-btn">Non-offence</button>{{/P.Non-offence}}{{/Non-offence}}
+</div>
+
+<!-- Three-Position Radio Button (View Mode) Wrapped Properly -->
+<div class="view-mode-wrapper" id="viewModeWrapper">
+  <div class="radio-group" id="viewModeGroup">
+    <button id="vm-pali" class="radio-btn" onclick="changeViewMode('pali')">Pali Only</button>
+    <button id="vm-both" class="radio-btn active" onclick="changeViewMode('both')">Both</button>
+    <button id="vm-english" class="radio-btn" onclick="changeViewMode('english')">English Only</button>
+  </div>
+</div>
+
+<script>
+  // Hide Language Selector if no bilingual fields exist
+  if (!document.querySelector('.bilingual-btn')) {
+      var vmw = document.getElementById('viewModeWrapper');
+      if (vmw) vmw.style.display = 'none';
+  }
+  // Hide Action Bar entirely if NO buttons exist
+  if (!document.querySelector('.toggle-btn')) {
+      var ab = document.getElementById('actionBar');
+      if (ab) ab.style.display = 'none';
+  }
+</script>
+
+<div class='box'>
+  <div id="bhikkhu-info" class="supp-section" style="display:none;">
+    <div class='note-header'>Bhikkhu Rule Correlation:</div>
+    <div class='note'>
+      {{#Bhikkhu_rule_match}}<b>Match:</b> {{Bhikkhu_rule_match}}<br><br>{{/Bhikkhu_rule_match}}
+      {{#Differences_from_Bhikkhu}}<b>Differences:</b> {{Differences_from_Bhikkhu}}{{/Differences_from_Bhikkhu}}
+    </div>
+  </div>
+
+  <div id="story-info" class="supp-section" style="display:none;">
+    <div class='note-header'>Origin Story:</div>
+    <div class="split-grid" id="story-grid">
+      <div class="grid-col detail-pali">{{P.Story}}</div>
+      <div class="grid-col detail-eng">{{Story}}</div>
+    </div>
+  </div>
+
+  <div id="vibhanga-info" class="supp-section" style="display:none;">
+    <div class='note-header'>Vibhaṅga (Analysis):</div>
+    <div class="split-grid" id="vibhanga-grid">
+      <div class="grid-col detail-pali">
+        <div style="margin-top: 1.5em; display: block;"></div>
+        {{P.Vibhaṅga}}
+      </div>
+      <div class="grid-col detail-eng">{{Vibhaṅga}}</div>
+    </div>
+  </div>
+
+  <div id="nonoffence-info" class="supp-section" style="display:none;">
+    <div class='note-header'>Non-offence:</div>
+    <div class="split-grid" id="nonoffence-grid">
+      <div class="grid-col detail-pali">{{P.Non-offence}}</div>
+      <div class="grid-col detail-eng">{{Non-offence}}</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  window.setVersion = function(version) {
+    localStorage.setItem("ankiRuleVersion", version);
+    
+    // Update the slider (brought over via FrontSide)
+    var toggleContainer = document.getElementById("versionToggle");
+    if (toggleContainer) toggleContainer.setAttribute('data-state', version);
+    
+    // Update FrontSide elements
+    var sf = document.getElementById("sudinna-front");
+    if (sf) sf.style.display = (version === 'sudinna') ? 'block' : 'none';
+    var saf = document.getElementById("santipada-front");
+    if (saf) saf.style.display = (version === 'santipada') ? 'block' : 'none';
+
+    // Update BackSide elements
+    var sb = document.getElementById("sudinna-back");
+    if (sb) sb.style.display = (version === 'sudinna') ? 'block' : 'none';
+    var sab = document.getElementById("santipada-back");
+    if (sab) sab.style.display = (version === 'santipada') ? 'block' : 'none';
+  };
+  var savedVersion = localStorage.getItem("ankiRuleVersion") || 'sudinna';
+  setVersion(savedVersion);
+})();
+
+(function() {
+  window.changeViewMode = function(mode) {
+    localStorage.setItem("ankiViewMode", mode);
+    
+    ['pali', 'both', 'english'].forEach(function(m) {
+      var btn = document.getElementById('vm-' + m);
+      if (btn) {
+         if (m === mode) btn.classList.add('active');
+         else btn.classList.remove('active');
+      }
+    });
+    
+    var grids = document.querySelectorAll('.split-grid');
+    grids.forEach(function(grid) {
+       grid.className = 'split-grid'; 
+       if (mode === 'pali') grid.classList.add('pali-only');
+       if (mode === 'english') grid.classList.add('eng-only');
+    });
+  };
+  var savedMode = localStorage.getItem("ankiViewMode") || 'both';
+  changeViewMode(savedMode);
+})();
+
+function setupToggle(btnId, contentId, storageKey) {
+  var btn = document.getElementById(btnId);
+  var content = document.getElementById(contentId);
+  if (!btn || !content) return; // Safely skips if button doesn't exist
+
+  var isExpanded = localStorage.getItem(storageKey) === 'true';
+
+  function updateView() {
+      if (isExpanded) {
+          content.style.display = 'block';
+          btn.classList.add('btn-active');
+      } else {
+          content.style.display = 'none';
+          btn.classList.remove('btn-active');
+      }
+  }
+
+  updateView();
+  var newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  btn = newBtn;
+  newBtn.addEventListener('click', function() {
+      isExpanded = !isExpanded;
+      localStorage.setItem(storageKey, isExpanded);
+      updateView();
+  });
+}
+
+(function() {
+    setupToggle('bhikkhu-toggle-btn', 'bhikkhu-info', 'showBhikkhuSection');
+    setupToggle('story-toggle-btn', 'story-info', 'showStorySection');
+    setupToggle('vibhanga-toggle-btn', 'vibhanga-info', 'showVibhangaSection');
+    setupToggle('nonoffence-toggle-btn', 'nonoffence-info', 'showNonoffenceSection');
+
+    var btnIds = ['bhikkhu-toggle-btn', 'story-toggle-btn', 'vibhanga-toggle-btn', 'nonoffence-toggle-btn'];
+    btnIds.forEach(function(id) {
+      var btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('touchstart', function(e) { e.stopPropagation(); });
+        btn.addEventListener('touchend', function(e) { e.stopPropagation(); });
+      }
+    });
+})();
+</script>
