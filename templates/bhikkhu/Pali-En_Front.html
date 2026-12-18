@@ -1,0 +1,66 @@
+<div class='noid'>{{noID}}</div>
+<div class='group'>{{Group}}</div>
+
+<div class="card-grid-container">
+  <!-- Size selection box positioned in the middle above Pali text -->
+  <div class="size-selector-wrapper" style="text-align: center; margin-bottom: 12px;">
+    <select id="textSizeSelect" onchange="changeMasterSize()">
+      <option value="11px">Super Small</option>
+      <option value="15px">Extra Small</option>
+      <option value="20px">Small</option>
+      <option value="25px">Medium</option>
+      <option value="30px" selected>Normal</option>
+      <option value="36px">Large</option>
+      <option value="42px">Extra Large</option>
+      <option value="50px">Super Large</option>
+    </select>
+  </div>
+
+  <div style="width: 100%; display: block;">
+    <div class="ppali" style="padding: 0; margin: 0;">{{S. Pali}}</div>
+    <div class="audio" style="margin-top: 15px;">{{A. Pali}}</div>
+  </div>
+</div>
+
+<!-- Shown on the question side only (hidden inside FrontSide on the answer) -->
+<div class='hidden'>
+  <div class="hinting">{{hint:S. English}}</div>
+  {{#NNote}}<div class='box'><div class='note'>{{NNote}}</div></div>{{/NNote}}
+  {{#Abbreviations}}<div class='box'><div class='hinting'>{{hint:Abbreviations}}</div></div>{{/Abbreviations}}
+</div>
+
+<script>
+(function() {
+  var sizeSelect = document.getElementById("textSizeSelect");
+  if (!sizeSelect) return;
+  function applySize(size) {
+    document.documentElement.style.setProperty('--master-text-size', size);
+    var cardEl = document.querySelector('.card');
+    if (cardEl) cardEl.style.setProperty('--master-text-size', size);
+  }
+  window.changeMasterSize = function() {
+    var selectedSize = sizeSelect.value;
+    localStorage.setItem("ankiMasterTextSize", selectedSize);
+    applySize(selectedSize);
+  };
+  var savedSize = localStorage.getItem("ankiMasterTextSize");
+  if (savedSize) {
+    sizeSelect.value = savedSize;
+    applySize(savedSize);
+  } else applySize("30px");
+
+  sizeSelect.addEventListener('keydown', function(e) {
+    if (e.keyCode === 38 || e.keyCode === 40) {
+      e.preventDefault();
+      var currentIndex = sizeSelect.selectedIndex;
+      if (e.keyCode === 38 && currentIndex > 0) sizeSelect.selectedIndex = currentIndex - 1;
+      else if (e.keyCode === 40 && currentIndex < sizeSelect.options.length - 1) sizeSelect.selectedIndex = currentIndex + 1;
+      window.changeMasterSize();
+      sizeSelect.blur(); sizeSelect.focus();
+    }
+  });
+  sizeSelect.addEventListener('touchstart', function(e) { e.stopPropagation(); });
+  sizeSelect.addEventListener('touchend', function(e) { e.stopPropagation(); });
+  sizeSelect.addEventListener('mousedown', function(e) { e.stopPropagation(); });
+})();
+</script>

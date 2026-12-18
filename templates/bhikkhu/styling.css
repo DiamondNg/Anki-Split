@@ -1,0 +1,229 @@
+.card {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 25px;
+    text-align: center;
+    color: black;
+    background-color: white;
+    line-height: 1.3;
+    --master-text-size: 30px;
+}
+
+hr { max-width: 100%; border: 0; height: 1px; background: #ddd; margin: 20px 0; }
+
+.noid { font-size: 40%; padding-top: 10px; padding-bottom: 5px; color: grey; }
+
+.group {
+    font-size: 19px;
+    font-family: "Times New Roman", Times, serif;
+    font-style: italic;
+    padding-bottom: 10px;
+    color: #B8860B;
+    font-weight: bold;
+}
+
+/* --- TEXT ALIGNMENT & SIZING (FULL SIDE-TO-SIDE WIDTH) --- */
+.ppali {
+  color: darkgreen;
+  font-size: var(--master-text-size);
+  padding: 15px 0;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.senglish {
+  color: darkblue;
+  font-size: var(--master-text-size);
+  padding: 15px 0;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+  .ppali, .senglish {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 0 !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* --- QUESTION-SIDE HINTS (hidden inside FrontSide on the answer) --- */
+.front .hidden { display: none; }
+.hinting { padding: 10px; font-size: 16px; font-family: Arial, sans-serif; }
+
+/* --- WRAPPERS & ACTION BARS --- */
+.action-bar {
+    display: block;
+    text-align: center;
+    margin: 15px auto 15px auto;
+    width: 100%;
+}
+
+.view-mode-wrapper {
+    display: block;
+    text-align: center;
+    margin: 0 auto 20px auto;
+    width: 100%;
+    clear: both;
+}
+
+.radio-group {
+    display: inline-flex;
+    background: #eaeaea;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.radio-btn {
+    background: transparent;
+    border: none;
+    color: #666;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.radio-btn.active {
+    background: linear-gradient(to bottom, #ffffff, #f4f4f4);
+    color: #222;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-btn {
+    background: #333;
+    color: #ccc;
+    border: 1px solid #555;
+    font-size: 15px;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.2s;
+}
+
+.toggle-btn.btn-active {
+    background: #777;
+    color: #fff;
+    border-color: #999;
+}
+
+/* --- SPLIT GRID (Supplementary Fields Layout) --- */
+.split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 10px 15px;
+}
+
+.split-grid.pali-only { grid-template-columns: 1fr; }
+.split-grid.pali-only .detail-eng { display: none; }
+
+.split-grid.eng-only { grid-template-columns: 1fr; }
+.split-grid.eng-only .detail-pali { display: none; }
+
+.grid-col {
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.detail-pali { color: darkgreen; }
+.detail-eng { color: darkblue; }
+
+@media (max-width: 800px) {
+    .split-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px;
+    }
+}
+
+/* --- SUPPLEMENTARY INFO UI --- */
+.box {
+    text-align: left;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+.note-header {
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 15px 0 15px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 5px;
+}
+
+.note {
+    font-size: 20px;
+    padding: 10px 15px;
+    font-family: Arial;
+    line-height: 1.5;
+}
+
+/* --- FULL-WIDTH CONTAINER FOR FRONT TEMPLATES --- */
+.card-grid-container {
+  position: relative;
+  width: 100%;
+  margin-top: 15px;
+  text-align: center;
+  box-sizing: border-box;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* --- RESPONSIVE TEXT SIZE SELECTOR DROPDOWN --- */
+#textSizeSelect {
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  max-width: 140px;
+  width: auto;
+  height: auto;
+  min-height: 32px;
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+/* --- NIGHT MODE OVERRIDES --- */
+.nightMode .card { background-color: #1a1a1a; color: #eee; }
+.nightMode .noid { color: white; }
+.nightMode .group { color: #FFD700; }
+.nightMode .ppali, .nightMode .detail-pali { color: #90EE90; }
+.nightMode .senglish, .nightMode .detail-eng { color: #ADD8E6; }
+.nightMode .note-header { color: #eee; border-color: #444; }
+
+.nightMode #textSizeSelect {
+  background-color: #2d2d2d;
+  color: #e0e0e0;
+  border: 1px solid #444;
+}
+
+.nightMode .radio-group { background: #222; box-shadow: inset 0 2px 4px rgba(0,0,0,0.6); }
+.nightMode .radio-btn { color: #888; }
+.nightMode .radio-btn.active { background: linear-gradient(to bottom, #555, #444); color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }

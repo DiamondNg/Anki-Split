@@ -1,0 +1,125 @@
+<hr>
+
+{{#NNote}}<div class='box'><div class='note'>{{NNote}}</div></div>{{/NNote}}
+{{#Abbreviations}}<div class='box'><div class='hinting'>{{hint:Abbreviations}}</div></div>{{/Abbreviations}}
+
+<!-- Action Bar (Conditionally renders buttons only if fields are not empty) -->
+<div class="action-bar" id="actionBar">
+  {{#Story}}<button id="story-toggle-btn" class="toggle-btn bilingual-btn">Origin Story</button>{{/Story}}
+  {{^Story}}{{#P.Story}}<button id="story-toggle-btn" class="toggle-btn bilingual-btn">Origin Story</button>{{/P.Story}}{{/Story}}
+
+  {{#Vibhaṅga}}<button id="vibhanga-toggle-btn" class="toggle-btn bilingual-btn">Vibhaṅga</button>{{/Vibhaṅga}}
+  {{^Vibhaṅga}}{{#P.Vibhaṅga}}<button id="vibhanga-toggle-btn" class="toggle-btn bilingual-btn">Vibhaṅga</button>{{/P.Vibhaṅga}}{{/Vibhaṅga}}
+
+  {{#Non-offence}}<button id="nonoffence-toggle-btn" class="toggle-btn bilingual-btn">Non-offence</button>{{/Non-offence}}
+  {{^Non-offence}}{{#P.Non-offence}}<button id="nonoffence-toggle-btn" class="toggle-btn bilingual-btn">Non-offence</button>{{/P.Non-offence}}{{/Non-offence}}
+</div>
+
+<!-- Three-Position Radio Button (View Mode) -->
+<div class="view-mode-wrapper" id="viewModeWrapper">
+  <div class="radio-group" id="viewModeGroup">
+    <button id="vm-pali" class="radio-btn" onclick="changeViewMode('pali')">Pali Only</button>
+    <button id="vm-both" class="radio-btn active" onclick="changeViewMode('both')">Both</button>
+    <button id="vm-english" class="radio-btn" onclick="changeViewMode('english')">English Only</button>
+  </div>
+</div>
+
+<script>
+  // Hide Language Selector if no bilingual fields exist
+  if (!document.querySelector('.bilingual-btn')) {
+      var vmw = document.getElementById('viewModeWrapper');
+      if (vmw) vmw.style.display = 'none';
+  }
+  // Hide Action Bar entirely if NO buttons exist
+  if (!document.querySelector('.toggle-btn')) {
+      var ab = document.getElementById('actionBar');
+      if (ab) ab.style.display = 'none';
+  }
+</script>
+
+<div class='box'>
+  <div id="story-info" class="supp-section" style="display:none;">
+    <div class='note-header'>Origin Story:</div>
+    <div class="split-grid" id="story-grid">
+      <div class="grid-col detail-pali">{{P.Story}}</div>
+      <div class="grid-col detail-eng">{{Story}}</div>
+    </div>
+  </div>
+
+  <div id="vibhanga-info" class="supp-section" style="display:none;">
+    <div class='note-header'>Vibhaṅga (Analysis):</div>
+    <div class="split-grid" id="vibhanga-grid">
+      <div class="grid-col detail-pali">{{P.Vibhaṅga}}</div>
+      <div class="grid-col detail-eng">{{Vibhaṅga}}</div>
+    </div>
+  </div>
+
+  <div id="nonoffence-info" class="supp-section" style="display:none;">
+    <div class='note-header'>Non-offence:</div>
+    <div class="split-grid" id="nonoffence-grid">
+      <div class="grid-col detail-pali">{{P.Non-offence}}</div>
+      <div class="grid-col detail-eng">{{Non-offence}}</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  window.changeViewMode = function(mode) {
+    localStorage.setItem("ankiViewMode", mode);
+    ['pali', 'both', 'english'].forEach(function(m) {
+      var btn = document.getElementById('vm-' + m);
+      if (btn) {
+         if (m === mode) btn.classList.add('active');
+         else btn.classList.remove('active');
+      }
+    });
+    var grids = document.querySelectorAll('.split-grid');
+    grids.forEach(function(grid) {
+       grid.className = 'split-grid';
+       if (mode === 'pali') grid.classList.add('pali-only');
+       if (mode === 'english') grid.classList.add('eng-only');
+    });
+  };
+  var savedMode = localStorage.getItem("ankiViewMode") || 'both';
+  changeViewMode(savedMode);
+})();
+
+function setupToggle(btnId, contentId, storageKey) {
+  var btn = document.getElementById(btnId);
+  var content = document.getElementById(contentId);
+  if (!btn || !content) return; // Safely skips if button doesn't exist
+  var isExpanded = localStorage.getItem(storageKey) === 'true';
+  function updateView() {
+      if (isExpanded) {
+          content.style.display = 'block';
+          btn.classList.add('btn-active');
+      } else {
+          content.style.display = 'none';
+          btn.classList.remove('btn-active');
+      }
+  }
+  updateView();
+  var newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  btn = newBtn;
+  newBtn.addEventListener('click', function() {
+      isExpanded = !isExpanded;
+      localStorage.setItem(storageKey, isExpanded);
+      updateView();
+  });
+}
+
+(function() {
+    setupToggle('story-toggle-btn', 'story-info', 'showStorySection');
+    setupToggle('vibhanga-toggle-btn', 'vibhanga-info', 'showVibhangaSection');
+    setupToggle('nonoffence-toggle-btn', 'nonoffence-info', 'showNonoffenceSection');
+    ['story-toggle-btn', 'vibhanga-toggle-btn', 'nonoffence-toggle-btn'].forEach(function(id) {
+      var btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('touchstart', function(e) { e.stopPropagation(); });
+        btn.addEventListener('touchend', function(e) { e.stopPropagation(); });
+      }
+    });
+})();
+</script>

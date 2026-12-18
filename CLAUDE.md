@@ -105,6 +105,16 @@ Last updated: 2026-12-17
   - For Bhikkhunī SK range notes carry NO story fields (stories live on the pair/individual notes). User 2026-12-18: SK 11-20 having them was an earlier AI's mistake → its 6 story fields emptied (`scripts/clear_bi_sk11_20_story.py`, backup `backups/bi_sk11_20_story_before.json`). Expected clone-parity exception from now on: `BI SK 11-20` story fields empty vs source `SK 11-20` (all other 343 clones identical). The SK 11-20 story-copy steps in `fix_audit_items.py` / `sk_fix.py` are withdrawn.
 - Audio (after the user's recordings, 2026-12-17): all refs resolve (716/716, 1,094/1,094). collection.media copies are re-encoded 64 kbps (H: originals 128 kbps), so 1,119 files differ byte-wise; restored H: `Bi_SK.mp3` is the media (re-encoded) version.
 
+## Bhikkhu Pātimokkha deck (done 2026-12-18)
+- Anki deck `Pali Patimokkha Memorizing Simple` (= AnkiWeb "Pali Bhikkhu Patimokkha Memorizing", shared/info/782910208): 523 notes, 1,046 cards (all but 1 in review), noIDs `VIN PAT …`, `VIN PK …`, `PPC…` (post-chants). Call it "Bhikkhu Pātimokkha deck".
+- Its old note type `Pali Sentences` is SHARED (SBS chanting book, SBS Daily Chanting Sentences, Vinaya exam notes; 886 notes remain) — never edit it for this deck.
+- User-approved: new note type `Pali Sentences Bhikkhu Pātimokkha` (old 9 fields + Story, Vibhaṅga, Non-offence, P.Story, P.Vibhaṅga, P.Non-offence); Bhikkhunī card design without toggle/Bhikkhu-correlation box (`templates/bhikkhu/`, back sides get `_supplementary.html` at `<!--SUPPLEMENTARY-->`); native audio (`A. Pali` on Pali-En Q / En-Pali A).
+- `scripts/bu_story_import.py --apply`: 208 notes / 220 rules got stories from `C:\bilara-data` pli-tv-bu-vb (whole-rule notes PA/SA/AN/NP/PC/PD/SK n; SK pairs "1. …"<hr>"2. …"; no stories on sub-notes, composites, AS — bilara as1-7 has only rule text). Layout = Bhikkhunī: headers in <b>, Jātaka in Story, leading chapter-title headers dropped, stop after the rule's own "… is finished." line (chapter-end summaries cut), SK final ruling + explanation → Vibhaṅga, attribute quotes → double. Bilara "is finished" wording kept (Bhikkhu ordinals). Note type switched with AnkiConnect `updateNoteModel` (tested on throw-away note first): cards/scheduling/revlog unchanged (verified vs backup), 9 original fields unchanged.
+- Backups: `backups/bu_deck_before_story.json`, `backups/bu_model_pali_sentences.json`, full apkg `C:\Users\ngxin\Documents\Anki-Split-backups\bu_deck_before_story.apkg` (not in git). Preview `reviews/bu_story_import_preview.md`.
+- Cross-check vs Bhikkhunī deck shared-rule stories: 94–99 exact per field; differences only "is finished" wording, missing PJ sub-headings in Bhikkhunī deck, SA 8 verse line (older translation), Pali vagga-end summaries.
+- Cosmetic: one noID is wrapped in nested `<div>`s (`VIN PAT PC 71.2`) — not changed.
+- User must re-share the deck on AnkiWeb; sync may ask for full upload.
+
 ## Audio file restore (2026-12-17)
 - User accidentally overwrote `Bi_SK.mp3` in `H:\My Drive\Pātimokkha audio\Ayya Sudinna - Bhikkhuni Patimokkha\08 Sekhiya - Ayya Sudinna` (folder then had a new `Bi_SK_1_2.mp3`, 59,547 bytes, 10:19 PM). Restored `Bi_SK.mp3` from collection.media (2,793,901 bytes, MD5 1F97B5EFCB165C539EA243592B55F9BA, verified). `Bi_SK_1_2.mp3` left untouched.
 
