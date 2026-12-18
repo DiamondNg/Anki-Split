@@ -35,12 +35,11 @@ def stage(deck, notes, noid, field, new):
 for deck, notes, pre in (('source', s, 'BI VIN PAT '), ('target', t, 'BI VIN PAT BI ')):
     for k in ('PC 155', 'PC 147-156', 'PC'):
         v = notes[pre + k]['Alternative English']
+        if v.count(TAIL) == 0: continue   # already fixed
         assert v.count(TAIL) == 1, (pre + k, v.count(TAIL))
         stage(deck, notes, pre + k, 'Alternative English', v.replace(TAIL, ''))
-# 2
-for f in STORY:
-    assert not t['BI VIN PAT BI SK 11-20'][f]
-    stage('target', t, 'BI VIN PAT BI SK 11-20', f, s['BI VIN PAT SK 11-20'][f])
+# 2 — WITHDRAWN 2026-12-18: user decided For Bhikkhunī SK 11-20 should have NO story fields
+#     (like the other For Bhikkhunī SK range notes); see clear_bi_sk11_20_story.py.
 # 3
 v = t['BI VIN PAT BI SK 0-10']['Alternative version']
 assert not v.startswith('Ime kho')

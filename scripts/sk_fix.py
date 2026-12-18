@@ -65,9 +65,7 @@ for k, n in s.items():
         if cnt != b - a + 1: problems.append((k, f, f'{cnt} blocks for {b - a + 1} rules')); continue
         srcnew[(k, f)] = nv
         stage('source', s, k, f, nv)
-for f in F6:   # For Bhikkhunī clone SK 11-20
-    if ('BI VIN PAT SK 11-20', f) in srcnew:
-        stage('target', t, 'BI VIN PAT BI SK 11-20', f, srcnew[('BI VIN PAT SK 11-20', f)])
+# (For Bhikkhunī SK 11-20 no longer carries story fields — user 2026-12-18.)
 # C
 for k, n in t.items():
     m = re.fullmatch(r'BI VIN PAT BI SK (\d+) (\d+)', k)
