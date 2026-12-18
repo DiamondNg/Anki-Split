@@ -1,0 +1,197 @@
+.card {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 25px;
+    text-align: center;
+    color: black;
+    background-color: white;
+    line-height: 1.3;
+  --master-text-size: 30px; 
+}
+
+hr { max-width: 100%; border: 0; height: 1px; background: #ddd; }
+
+.noid { font-size: 40%; padding-top: 10px; padding-bottom: 5px; color: #aaa; }
+
+.group { 
+    font-size: 16px; 
+    font-family: verdana; 
+    padding-bottom: 5px; 
+    color: #B8860B; 
+    font-weight: bold;
+}
+
+.verse-name-top { 
+    font-size: 19px; 
+    /* Changed to Times New Roman for strict diacritic compatibility */
+    font-family: "Times New Roman", Times, serif; 
+    font-style: italic; 
+    color: #CD5C5C; 
+    padding-bottom: 10px; 
+    font-weight: bold; 
+}
+
+/* --- DESKTOP / TABLET DEFAULT STYLES --- */
+/* Text alignment logic - Linked to the master variable */
+.ppali { 
+  color: darkgreen; 
+  font-size: var(--master-text-size); 
+  padding: 15px 0; 
+  display: block; 
+  width: 100%; 
+  max-width: 100%; 
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+} 
+
+.senglish { 
+  color: darkblue; 
+  font-size: var(--master-text-size); 
+  padding: 15px 0; 
+  display: block; 
+  width: 100%; 
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* --- MOBILE STYLING OVERRIDE (For screens 600px wide or smaller) --- */
+@media (max-width: 600px) {
+  .ppali, 
+  .senglish {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 0 !important;
+    margin: 0 auto !important;
+  }
+}
+
+.summary-text {
+    font-size: 22px;
+    color: #444;
+    font-style: italic;
+    padding: 10px 20px;
+    line-height: 1.4;
+    display: block; 
+}
+
+/* Supplementary Info UI */
+.box { 
+    text-align: left; 
+    display: inline-block; 
+    width: 100%; 
+    max-width: 800px; 
+    margin-top: 10px; 
+}
+
+.box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: 15px auto; 
+    display: block; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.note { 
+    font-size: 20px; 
+    padding: 10px; 
+    font-family: Arial; 
+    line-height: 1.5; 
+    border-bottom: 1px solid #444; 
+}
+
+/* Toggle Buttons */
+.toggle-btn {
+    background: #333;
+    color: #ccc;
+    border: 1px solid #555;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+/* Night Mode */
+.nightMode .card { background-color: #1a1a1a; color: #eee; }
+.nightMode .noid { color: #666; }
+.nightMode .group { color: #FFD700; } 
+.nightMode .verse-name-top { color: #FF7F50; } 
+.nightMode .ppali { color: #90EE90; } 
+.nightMode .senglish { color: #ADD8E6; } 
+.nightMode .summary-text { color: #ccc; }
+.nightMode #authorSelect { background: #444; color: white; }
+/* Night Mode Dropdowns Styling */
+.nightMode #textSizeSelect,
+.nightMode #frontAuthorSelect {
+  background-color: #2d2d2d;
+  color: #e0e0e0;
+  border: 1px solid #444;
+}
+
+/* --- Default (Light Mode) Styling --- */
+.alt-toggle-btn {
+    background-color: #f0f0f0; 
+    border: 1px solid #ccc;     
+    color: #333;                
+    padding: 8px 16px;          
+    border-radius: 4px;
+    cursor: pointer;
+  	font-size: 0.8em !important;       
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.alt-toggle-btn:hover { background-color: rgba(0, 0, 0, 0.05); }
+.alt-toggle-btn.btn-active { background-color: #555; color: #fff; border-color: #555; }
+
+/* --- DARK MODE (Night Mode) Styling --- */
+.nightMode .alt-toggle-btn { background-color: #2d2d2d; border: 1px solid #444; color: #e0e0e0; }
+.nightMode .alt-toggle-btn:hover { background-color: #3a3a3a; }
+.nightMode .alt-toggle-btn.btn-active { background-color: #666; color: #fff; border-color: #777; }
+
+/* ========================================= */
+/* NEW ADDITIONS FOR MEMORY BUTTONS & IMAGE  */
+/* ========================================= */
+
+.action-bar {
+    text-align: center;
+    margin: 15px 0;
+}
+
+/* Brighter state for the 3 main buttons when ON */
+.toggle-btn.btn-active {
+    background: #777;
+    color: #fff;
+    border-color: #999;
+}
+
+/* Forces the picture to center */
+.img-container {
+    text-align: center;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.img-container img {
+    display: inline-block;
+    max-width: 95%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* Full-width layout; text-size menu sits centred above the text */
+.card-grid-container {
+  position: relative;
+  width: 100%;
+  margin-top: 15px;
+  text-align: center;
+  box-sizing: border-box;
+  padding-left: 0;
+  padding-right: 0;
+}

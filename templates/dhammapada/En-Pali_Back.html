@@ -1,0 +1,110 @@
+<div class="front">{{FrontSide}}</div>
+<hr id="answer">
+
+<div class="ppali">
+  {{Pali_Text}}
+</div>
+
+<div class='audio'>{{Pali_Audio}}</div>
+
+{{#alternative_version}}
+<div style="text-align: center; margin-top: 15px; margin-bottom: 15px;">
+  <button id="alt-toggle-btn" class="alt-toggle-btn">Alternative Version</button>
+</div>
+
+<div id="alt-content" class="ppali" style="display: none; margin-bottom: 15px;">
+  {{alternative_version}}
+</div>
+{{/alternative_version}}
+
+{{#Summary}}<div class="summary-text">{{Summary}}</div>{{/Summary}}
+
+<div class="action-bar">
+  {{#Image}}<button id="img-toggle-btn" class="toggle-btn">Picture</button>{{/Image}}
+  <button id="story-toggle-btn" class="toggle-btn">Origin Story</button>
+  <button id="analysis-toggle-btn" class="toggle-btn">Analysis & Translations</button>
+</div>
+
+{{#Image}}
+<div id="img-content" class="img-container" style="display: none;">
+  {{Image}}
+</div>
+{{/Image}}
+
+<hr>
+
+<div class='box'>
+  <div id="story-info" style="display:none;">
+    {{#Story}}<div class='note'><b>Background Story:</br></b> {{Story}}</div>{{/Story}}
+  </div>
+
+  <div id="analysis-info" style="display:none;">
+    {{#Word_breakdown}}<div class='note'><b>Word Analysis:</br></b> {{Word_breakdown}}</div>{{/Word_breakdown}}
+    
+    <div class="other-authors">
+      <div class="author-label">All Translations</div>
+      {{#T_chinese}}<div class='note'><b>Chinese:</b></br> {{T_chinese}}</div>{{/T_chinese}}
+      {{#T4_Thanissaro}}<div class='note'><b>Bhikkhu Ṭhānissaro:</b></br> {{T4_Thanissaro}}</div>{{/T4_Thanissaro}}
+      {{#T1_Sujato}}<div class='note'><b>Bhikkhu Sujato:</b></br> {{T1_Sujato}}</div>{{/T1_Sujato}}
+      {{#T2_Suddhaso}}<div class='note'><b>Bhikkhu Suddhāso:</b></br> {{T2_Suddhaso}}</div>{{/T2_Suddhaso}}
+      {{#T5_Buddharakkhita}}<div class='note'><b>Ācāriya Buddharakkhita:</b></br> {{T5_Buddharakkhita}}</div>{{/T5_Buddharakkhita}}
+      {{#T3_Anandajoti}}<div class='note'><b>Bhikkhu Ānandajoti:</b></br> {{T3_Anandajoti}}</div>{{/T3_Anandajoti}}
+      {{#T6_Narada}}<div class='note'><b>Bhikkhu Nārada Mahāthera:</b></br> {{T6_Narada}}</div>{{/T6_Narada}}
+      {{#T7_Feldmeier}}<div class='note'><b>Peter Feldmeier:</b></br> {{T7_Feldmeier}}</div>{{/T7_Feldmeier}}
+      {{#T8_Weragoda}}<div class='note'><b>Bhikkhu Weragoda Sarada Mahāthera:</b> </br> {{T8_Weragoda}}</div>{{/T8_Weragoda}}
+    </div>
+  </div>
+</div>
+
+<script>
+if (typeof switchFrontMain === "function") {
+  switchFrontMain();
+}
+
+function setupToggle(btnId, contentId, storageKey) {
+  var btn = document.getElementById(btnId);
+  var content = document.getElementById(contentId);
+  if (!btn || !content) return;
+
+  var isExpanded = localStorage.getItem(storageKey) === 'true';
+
+  function updateView() {
+      if (isExpanded) {
+          content.style.display = '';
+          btn.classList.add('btn-active');
+      } else {
+          content.style.display = 'none';
+          btn.classList.remove('btn-active');
+      }
+  }
+
+  updateView();
+
+  var newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  btn = newBtn;
+  newBtn.addEventListener('click', function() {
+      isExpanded = !isExpanded;
+      localStorage.setItem(storageKey, isExpanded);
+      updateView();
+  });
+}
+
+(function() {
+    setupToggle('alt-toggle-btn', 'alt-content', 'showAltVersion');
+    setupToggle('img-toggle-btn', 'img-content', 'showPicture');
+    setupToggle('story-toggle-btn', 'story-info', 'showStory');
+    setupToggle('analysis-toggle-btn', 'analysis-info', 'showAnalysis');
+  // IPAD / ANKIMOBILE TOUCH FIX FOR TOGGLE BUTTONS
+  var btnIds = ['alt-toggle-btn', 'img-toggle-btn', 'story-toggle-btn', 'analysis-toggle-btn'];
+  btnIds.forEach(function(id) {
+    var btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener('touchstart', function(e) { e.stopPropagation(); });
+      btn.addEventListener('touchend', function(e) { e.stopPropagation(); });
+      btn.addEventListener('mousedown', function(e) { e.stopPropagation(); });
+    }
+  });
+
+})();
+</script>

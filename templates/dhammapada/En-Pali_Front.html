@@ -1,0 +1,163 @@
+<script src="_remainingtime.min.js"></script><div class='noid'>{{noID}}</div> <div class='group'>{{Vagga}} | Verse {{Verse_Number}}</div>   
+{{#Verse_Name}} <div class='verse-name-top'>{{Verse_Name}}</div> {{/Verse_Name}}   
+
+<div class="switcher-container"> 
+  <select id="frontAuthorSelect" onchange="switchFrontMain()"> 
+    {{#T4_Thanissaro}}<option value="thanissaro">Bhikkhu Ṭhānissaro</option>{{/T4_Thanissaro}} 
+    {{#T_chinese}}<option value="chinese">中文 (Bhikkhu Zhi Yun)</option>{{/T_chinese}} 
+    {{#T1_Sujato}}<option value="sujato">Bhikkhu Sujato</option>{{/T1_Sujato}} 
+    {{#T2_Suddhaso}}<option value="suddhaso">Bhikkhu Suddhāso</option>{{/T2_Suddhaso}} 
+    {{#T5_Buddharakkhita}}<option value="buddharakkhita">Ācāriya Buddharakkhita</option>{{/T5_Buddharakkhita}} 
+    {{#T3_Anandajoti}}<option value="anandajoti">Bhikkhu Ānandajoti</option>{{/T3_Anandajoti}} 
+    {{#T6_Narada}}<option value="narada">Bhikkhu Nārada Mahāthera</option>{{/T6_Narada}} 
+    {{#T7_Feldmeier}}<option value="feldmeier">Peter Feldmeier</option>{{/T7_Feldmeier}} 
+    {{#T8_Weragoda}}<option value="weagoda">Bhikkhu Weragoda Sarada Mahāthera</option>{{/T8_Weragoda}} 
+  </select> 
+</div>
+
+<div class="card-grid-container">
+  <!-- Size selection box positioned in the middle above the text -->
+  <div class="size-selector-wrapper" style="text-align: center; margin-bottom: 12px;">
+    <select id="textSizeSelect" onchange="changeMasterSize()">
+      <option value="11px">Super Small</option>
+      <option value="15px">Extra Small</option>
+      <option value="20px">Small</option>
+      <option value="25px">Medium</option>
+      <option value="30px" selected>Normal</option>
+      <option value="36px">Large</option>
+      <option value="42px">Extra Large</option>
+      <option value="50px">Super Large</option>
+    </select>
+  </div>
+
+  <div style="width: 100%; display: inline-block;">
+    {{#T4_Thanissaro}}<div id="thanissaro-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T4_Thanissaro}}</div></div>{{/T4_Thanissaro}} 
+    {{#T_chinese}}<div id="chinese-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T_chinese}}</div></div>{{/T_chinese}} 
+    {{#T1_Sujato}}<div id="sujato-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T1_Sujato}}</div></div>{{/T1_Sujato}} 
+    {{#T2_Suddhaso}}<div id="suddhaso-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T2_Suddhaso}}</div></div>{{/T2_Suddhaso}} 
+    {{#T5_Buddharakkhita}}<div id="buddharakkhita-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T5_Buddharakkhita}}</div></div>{{/T5_Buddharakkhita}} 
+    {{#T3_Anandajoti}}<div id="anandajoti-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T3_Anandajoti}}</div></div>{{/T3_Anandajoti}} 
+    {{#T6_Narada}}<div id="narada-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T6_Narada}}</div></div>{{/T6_Narada}} 
+    {{#T7_Feldmeier}}<div id="feldmeier-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T7_Feldmeier}}</div></div>{{/T7_Feldmeier}} 
+    {{#T8_Weragoda}}<div id="weagoda-front" class="main-translation" style="display:none;"><div class="senglish" style="padding: 0;">{{T8_Weragoda}}</div></div>{{/T8_Weragoda}}   
+  </div>
+</div>
+
+<script> 
+(function checkAITranslation() {
+  var vName = "{{Verse_Name}}".trim().toLowerCase();
+  var noId = "{{noID}}".trim().toLowerCase();
+  var isAI = (vName === "ai translated") || (noId.indexOf("dhpend") !== -1);
+
+  if (isAI) {
+    var frontSelect = document.getElementById("frontAuthorSelect");
+    if (frontSelect) {
+      for (var i = 0; i < frontSelect.options.length; i++) {
+        var opt = frontSelect.options[i];
+        if (opt.value === "chinese") {
+          opt.textContent = "AI (中文)";
+        } else {
+          opt.textContent = "AI (English)";
+        }
+      }
+    }
+  }
+})();
+
+function switchFrontMain() { 
+  var selectEl = document.getElementById("frontAuthorSelect"); 
+  if (!selectEl || selectEl.options.length === 0) return; 
+  var saved = localStorage.getItem("ankiSharedAuthor"); 
+  if (saved && !selectEl.dataset.restored) { 
+    for (var i = 0; i < selectEl.options.length; i++) { 
+      if (selectEl.options[i].value === saved) { 
+        selectEl.value = saved; 
+        break; 
+      } 
+    } 
+    selectEl.dataset.restored = "true"; 
+  } 
+  var selected = selectEl.value; 
+  localStorage.setItem("ankiSharedAuthor", selected); 
+  var options = Array.from(selectEl.options).map(function(opt) { return opt.value; }); 
+  options.forEach(function(auth) { 
+    var el = document.getElementById(auth + "-front"); 
+    if (el) { 
+      el.style.display = (auth === selected) ? "block" : "none"; 
+    } 
+  }); 
+} 
+switchFrontMain(); 
+setTimeout(switchFrontMain, 50);   
+ 
+(function() { 
+  const frontSelect = document.getElementById("frontAuthorSelect"); 
+  if (!frontSelect) return;   
+   
+  // IPAD / ANKIMOBILE TOUCH FIX
+  ['touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function(evt) {
+    frontSelect.addEventListener(evt, function(e) { e.stopPropagation(); });
+  });
+
+  frontSelect.addEventListener('keydown', function(e) { 
+    if (e.keyCode === 38 || e.keyCode === 40) { 
+      e.preventDefault();   
+      let currentIndex = frontSelect.selectedIndex; 
+      if (e.keyCode === 38 && currentIndex > 0) { 
+        frontSelect.selectedIndex = currentIndex - 1; 
+      } else if (e.keyCode === 40 && currentIndex < frontSelect.options.length - 1) { 
+        frontSelect.selectedIndex = currentIndex + 1; 
+      }   
+      switchFrontMain();   
+      frontSelect.blur(); 
+      frontSelect.focus(); 
+    } 
+  }); 
+})(); 
+
+(function() {
+  var sizeSelect = document.getElementById("textSizeSelect");
+  if (!sizeSelect) return;
+
+  function applySize(size) {
+    document.documentElement.style.setProperty('--master-text-size', size);
+    var cardEl = document.querySelector('.card');
+    if (cardEl) {
+      cardEl.style.setProperty('--master-text-size', size);
+    }
+  }
+
+  window.changeMasterSize = function() {
+    var selectedSize = sizeSelect.value;
+    localStorage.setItem("ankiMasterTextSize", selectedSize);
+    applySize(selectedSize);
+  };
+
+  var savedSize = localStorage.getItem("ankiMasterTextSize");
+  if (savedSize) {
+    sizeSelect.value = savedSize;
+    applySize(savedSize);
+  } else {
+    applySize("30px");
+  }
+
+  sizeSelect.addEventListener('keydown', function(e) {
+    if (e.keyCode === 38 || e.keyCode === 40) {
+      e.preventDefault(); 
+      let currentIndex = sizeSelect.selectedIndex;
+      if (e.keyCode === 38 && currentIndex > 0) {
+        sizeSelect.selectedIndex = currentIndex - 1;
+      } else if (e.keyCode === 40 && currentIndex < sizeSelect.options.length - 1) {
+        sizeSelect.selectedIndex = currentIndex + 1;
+      }
+      window.changeMasterSize();
+      sizeSelect.blur();
+      sizeSelect.focus();
+    }
+  });
+
+  ['touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function(evt) {
+    sizeSelect.addEventListener(evt, function(e) { e.stopPropagation(); });
+  });
+})();
+</script>

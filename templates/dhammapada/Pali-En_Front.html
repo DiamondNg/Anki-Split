@@ -1,0 +1,123 @@
+<script src="_remainingtime.min.js"></script><script src="_remainingtime.min.js"></script><div class='noid'>{{noID}}</div>
+<div class='group'>{{Vagga}} | Verse {{Verse_Number}}</div>
+
+{{#Verse_Name}}
+<div class='verse-name-top'>{{Verse_Name}}</div>
+{{/Verse_Name}}
+<!-- Perfectly Centered Layout Container -->
+<div class="card-grid-container">
+  
+  <!-- Size selection box positioned in the middle above the text -->
+  <div class="size-selector-wrapper" style="text-align: center; margin-bottom: 12px;">
+    <select id="textSizeSelect" onchange="changeMasterSize()">
+      <option value="11px">Super Small</option>
+      <option value="15px">Extra Small</option>
+      <option value="20px">Small</option>
+      <option value="25px">Medium</option>
+      <option value="30px" selected>Normal</option>
+      <option value="36px">Large</option>
+      <option value="42px">Extra Large</option>
+      <option value="50px">Super Large</option>
+    </select>
+  </div>
+
+  <!-- Centered Pali Text -->
+  <div class="ppali" style="padding: 0; margin: 0;"> 
+    {{Pali_Text}} 
+  </div>
+</div>
+
+<div class='audio'>{{Pali_Audio}}</div>
+
+{{#alternative_version}}
+<div style="text-align: center; margin-top: 15px;">
+  <button id="alt-toggle-btn" class="alt-toggle-btn">Alternative Version</button>
+</div>
+
+<div id="alt-content" class="ppali" style="display: none; margin-top: 15px;">
+  {{alternative_version}}
+</div>
+
+<script>
+  (function() {
+    var btn = document.getElementById('alt-toggle-btn');
+    var content = document.getElementById('alt-content');
+    
+    // Retrieve the persistent state from Anki's session memory
+    var isExpanded = localStorage.getItem('showAltVersion') === 'true';
+    
+    // Function to apply the visual state
+    function updateView() {
+        if (isExpanded) {
+            content.style.display = '';
+            btn.classList.add('btn-active');
+        } else {
+            content.style.display = 'none';
+            btn.classList.remove('btn-active');
+        }
+    }
+    
+    // Apply the saved state immediately when the card loads
+    updateView();
+    
+    // Listen for the click to toggle the state
+    btn.addEventListener('click', function() {
+        isExpanded = !isExpanded;
+        localStorage.setItem('showAltVersion', isExpanded);
+        updateView();
+    });
+  })();
+</script>
+{{/alternative_version}}
+
+<script>
+(function() {
+  var sizeSelect = document.getElementById("textSizeSelect");
+  if (!sizeSelect) return;
+
+  function applySize(size) {
+    document.documentElement.style.setProperty('--master-text-size', size);
+    // Compatibility fallbacks for older Anki webviews
+    var cardEl = document.querySelector('.card');
+    if (cardEl) {
+      cardEl.style.setProperty('--master-text-size', size);
+    }
+  }
+
+  window.changeMasterSize = function() {
+    var selectedSize = sizeSelect.value;
+    localStorage.setItem("ankiMasterTextSize", selectedSize);
+    applySize(selectedSize);
+  };
+
+  // Restore saved state on card load
+  var savedSize = localStorage.getItem("ankiMasterTextSize");
+  if (savedSize) {
+    sizeSelect.value = savedSize;
+    applySize(savedSize);
+  } else {
+    applySize("30px");
+  }
+
+  // MAC KEYBOARD ARROW KEY BINDING FOR TEXT SIZE
+  sizeSelect.addEventListener('keydown', function(e) {
+    if (e.keyCode === 38 || e.keyCode === 40) { // Up (38) or Down (40)
+      e.preventDefault(); 
+      let currentIndex = sizeSelect.selectedIndex;
+      if (e.keyCode === 38 && currentIndex > 0) {
+        sizeSelect.selectedIndex = currentIndex - 1;
+      } else if (e.keyCode === 40 && currentIndex < sizeSelect.options.length - 1) {
+        sizeSelect.selectedIndex = currentIndex + 1;
+      }
+      window.changeMasterSize(); // Trigger immediate size update
+      sizeSelect.blur();         // Commit the UI change immediately on macOS
+      sizeSelect.focus();
+    }
+  });
+
+// IPAD / ANKIMOBILE TOUCH FIX
+  sizeSelect.addEventListener('touchstart', function(e) { e.stopPropagation(); });
+  sizeSelect.addEventListener('touchend', function(e) { e.stopPropagation(); });
+  sizeSelect.addEventListener('mousedown', function(e) { e.stopPropagation(); });
+})();
+</script>

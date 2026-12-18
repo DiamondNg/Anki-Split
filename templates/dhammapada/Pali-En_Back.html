@@ -1,0 +1,186 @@
+<div class="front">{{FrontSide}}</div>
+<hr id="answer">
+
+<div class="switcher-container">
+  <select id="authorSelect" onchange="switchMain()">
+    {{#T4_Thanissaro}}<option value="thanissaro">Bhikkhu Ṭhānissaro</option>{{/T4_Thanissaro}}
+    {{#T_chinese}}<option value="chinese">中文 (Bhikkhu Zhi Yun)</option>{{/T_chinese}}
+    {{#T1_Sujato}}<option value="sujato">Bhikkhu Sujato</option>{{/T1_Sujato}}
+    {{#T2_Suddhaso}}<option value="suddhaso">Bhikkhu Suddhāso</option>{{/T2_Suddhaso}}
+    {{#T5_Buddharakkhita}}<option value="buddharakkhita">Ācāriya Buddharakkhita</option>{{/T5_Buddharakkhita}}
+    {{#T3_Anandajoti}}<option value="anandajoti">Bhikkhu Ānandajoti</option>{{/T3_Anandajoti}}
+    {{#T6_Narada}}<option value="narada">Bhikkhu Nārada Mahāthera</option>{{/T6_Narada}}
+    {{#T7_Feldmeier}}<option value="feldmeier">Peter Feldmeier</option>{{/T7_Feldmeier}}
+    {{#T8_Weragoda}}<option value="weagoda">Bhikkhu Weragoda Sarada Mahāthera</option>{{/T8_Weragoda}}
+  </select>
+</div>
+
+{{#T4_Thanissaro}}<div id="thanissaro-main" class="main-translation" style="display:none;"><div class="senglish">{{T4_Thanissaro}}</div></div>{{/T4_Thanissaro}}
+{{#T_chinese}}<div id="chinese-main" class="main-translation" style="display:none;"><div class="senglish">{{T_chinese}}</div></div>{{/T_chinese}}
+{{#T1_Sujato}}<div id="sujato-main" class="main-translation" style="display:none;"><div class="senglish">{{T1_Sujato}}</div></div>{{/T1_Sujato}}
+{{#T2_Suddhaso}}<div id="suddhaso-main" class="main-translation" style="display:none;"><div class="senglish">{{T2_Suddhaso}}</div></div>{{/T2_Suddhaso}}
+{{#T5_Buddharakkhita}}<div id="buddharakkhita-main" class="main-translation" style="display:none;"><div class="senglish">{{T5_Buddharakkhita}}</div></div>{{/T5_Buddharakkhita}}
+{{#T3_Anandajoti}}<div id="anandajoti-main" class="main-translation" style="display:none;"><div class="senglish">{{T3_Anandajoti}}</div></div>{{/T3_Anandajoti}}
+{{#T6_Narada}}<div id="narada-main" class="main-translation" style="display:none;"><div class="senglish">{{T6_Narada}}</div></div>{{/T6_Narada}}
+{{#T7_Feldmeier}}<div id="feldmeier-main" class="main-translation" style="display:none;"><div class="senglish">{{T7_Feldmeier}}</div></div>{{/T7_Feldmeier}}
+{{#T8_Weragoda}}<div id="weagoda-main" class="main-translation" style="display:none;"><div class="senglish">{{T8_Weragoda}}</div></div>{{/T8_Weragoda}}
+
+{{#Summary}}<div class="summary-text">{{Summary}}</div>{{/Summary}}
+
+<div class="action-bar">
+  {{#Image}}<button id="img-toggle-btn" class="toggle-btn">Picture</button>{{/Image}}
+  <button id="story-toggle-btn" class="toggle-btn">Origin Story</button>
+  <button id="analysis-toggle-btn" class="toggle-btn">Analysis & Translations</button>
+</div>
+
+{{#Image}}
+<div id="img-content" class="img-container" style="display: none;">
+  {{Image}}
+</div>
+{{/Image}}
+
+<hr>
+
+<div class='box'>
+  <div id="story-info" style="display:none;">
+    {{#Story}}<div class='note'><b>Background Story:</br></b> {{{Story}}</div>{{/Story}}
+  </div>
+
+  <div id="analysis-info" style="display:none;">
+    {{#Word_breakdown}}<div class='note'><b>Word Analysis:</br></b> {{{Word_breakdown}}</div>{{/Word_breakdown}}
+    
+    <div class="other-authors">
+      <div class="author-label">All Translations</div>
+      {{#T_chinese}}<div class='note'><b class="lbl-chinese">Chinese:</b></br> {{{T_chinese}}</div>{{/T_chinese}}
+      {{#T4_Thanissaro}}<div class='note'><b class="lbl-eng">Bhikkhu Ṭhānissaro:</b></br> {{T4_Thanissaro}}</div>{{/T4_Thanissaro}}
+      {{#T1_Sujato}}<div class='note'><b class="lbl-eng">Bhikkhu Sujato:</b></br> {{T1_Sujato}}</div>{{/T1_Sujato}}
+      {{#T2_Suddhaso}}<div class='note'><b class="lbl-eng">Bhikkhu Suddhāso:</b></br> {{T2_Suddhaso}}</div>{{/T2_Suddhaso}}
+      {{#T5_Buddharakkhita}}<div class='note'><b class="lbl-eng">Ācāriya Buddharakkhita:</b></br> {{T5_Buddharakkhita}}</div>{{/T5_Buddharakkhita}}
+      {{#T3_Anandajoti}}<div class='note'><b class="lbl-eng">Bhikkhu Ānandajoti:</b></br> {{T3_Anandajoti}}</div>{{/T3_Anandajoti}}
+      {{#T6_Narada}}<div class='note'><b class="lbl-eng">Bhikkhu Nārada Mahāthera:</b></br> {{T6_Narada}}</div>{{/T6_Narada}}
+      {{#T7_Feldmeier}}<div class='note'><b class="lbl-eng">Peter Feldmeier:</b></br> {{T7_Feldmeier}}</div>{{/T7_Feldmeier}}
+      {{#T8_Weragoda}}<div class='note'><b class="lbl-eng">Bhikkhu Weragoda Sarada Mahāthera:</b></br> {{T8_Weragoda}}</div>{{/T8_Weragoda}}
+    </div>
+  </div>
+</div>
+
+<script>
+(function checkAITranslation() {
+  var vName = "{{Verse_Name}}".trim().toLowerCase();
+  var noId = "{{noID}}".trim().toLowerCase();
+  var isAI = (vName === "ai translated") || (noId.indexOf("dhpend") !== -1);
+
+  if (isAI) {
+    var selectEl = document.getElementById("authorSelect");
+    if (selectEl) {
+      for (var i = 0; i < selectEl.options.length; i++) {
+        var opt = selectEl.options[i];
+        if (opt.value === "chinese") {
+          opt.textContent = "AI (中文)";
+        } else {
+          opt.textContent = "AI (English)";
+        }
+      }
+    }
+
+    var chineseLbl = document.querySelector(".lbl-chinese");
+    if (chineseLbl) chineseLbl.textContent = "AI (中文):";
+
+    var engLbls = document.querySelectorAll(".lbl-eng");
+    engLbls.forEach(function(el) {
+      el.textContent = "AI (English):";
+    });
+  }
+})();
+
+function switchMain() {
+  var selectEl = document.getElementById("authorSelect");
+  if (!selectEl || selectEl.options.length === 0) return;
+  var saved = localStorage.getItem("ankiSharedAuthor");
+  if (saved && !selectEl.dataset.restored) {
+    for (var i = 0; i < selectEl.options.length; i++) {
+      if (selectEl.options[i].value === saved) { selectEl.value = saved; break; }
+    }
+    selectEl.dataset.restored = "true";
+  }
+  var selected = selectEl.value;
+  localStorage.setItem("ankiSharedAuthor", selected);
+  var options = Array.from(selectEl.options).map(function(opt) { return opt.value; });
+  options.forEach(function(auth) {
+    var el = document.getElementById(auth + "-main");
+    if (el) { el.style.display = (auth === selected) ? "block" : "none"; }
+  });
+}
+
+function setupToggle(btnId, contentId, storageKey) {
+  var btn = document.getElementById(btnId);
+  var content = document.getElementById(contentId);
+  if (!btn || !content) return;
+
+  var isExpanded = localStorage.getItem(storageKey) === 'true';
+
+  function updateView() {
+      if (isExpanded) {
+          content.style.display = 'block';
+          btn.classList.add('btn-active');
+      } else {
+          content.style.display = 'none';
+          btn.classList.remove('btn-active');
+      }
+  }
+
+  updateView();
+
+  var newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  btn = newBtn;
+  newBtn.addEventListener('click', function() {
+      isExpanded = !isExpanded;
+      localStorage.setItem(storageKey, isExpanded);
+      updateView();
+  });
+}
+
+(function() {
+  switchMain();
+  setTimeout(switchMain, 50);
+
+  setupToggle('img-toggle-btn', 'img-content', 'showPicture');
+  setupToggle('story-toggle-btn', 'story-info', 'showStory');
+  setupToggle('analysis-toggle-btn', 'analysis-info', 'showAnalysis');
+
+  // IPAD / ANKIMOBILE TOUCH FIX FOR BUTTONS
+  var btnIds = ['alt-toggle-btn', 'img-toggle-btn', 'story-toggle-btn', 'analysis-toggle-btn'];
+  btnIds.forEach(function(id) {
+    var btn = document.getElementById(id);
+    if (btn) {
+      ['touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function(evt) {
+        btn.addEventListener(evt, function(e) { e.stopPropagation(); });
+      });
+    }
+  });
+
+  // IPAD / ANKIMOBILE TOUCH FIX FOR AUTHOR SELECT DROPDOWN
+  var authorSelect = document.getElementById("authorSelect");
+  if (authorSelect) {
+    ['touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function(evt) {
+      authorSelect.addEventListener(evt, function(e) { e.stopPropagation(); });
+    });
+
+    authorSelect.addEventListener('keydown', function(e) {
+      if (e.keyCode === 38 || e.keyCode === 40) {
+        e.preventDefault();
+        let currentIndex = authorSelect.selectedIndex;
+        if (e.keyCode === 38 && currentIndex > 0) {
+          authorSelect.selectedIndex = currentIndex - 1;
+        } else if (e.keyCode === 40 && currentIndex < authorSelect.options.length - 1) {
+          authorSelect.selectedIndex = currentIndex + 1;
+        }
+        switchMain();
+        authorSelect.blur();
+        authorSelect.focus();
+      }
+    });
+  }
+})();
+</script>
