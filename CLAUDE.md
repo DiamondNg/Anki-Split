@@ -115,6 +115,16 @@ Last updated: 2026-12-17
 - Cosmetic: one noID is wrapped in nested `<div>`s (`VIN PAT PC 71.2`) — not changed.
 - User must re-share the deck on AnkiWeb; sync may ask for full upload.
 
+## Templates + AnkiWeb publishing (done 2026-12-18)
+- `scripts/size_menu_fix.py` (backup `backups/size_menu_fix_before.json`): slim native text-size menu on Bhikkhunī + Bhikkhu note types (heavy `#textSizeSelect` CSS removed); Dhammapada note type `Pali Sentences Dhp` (only used by `Dhammapada Memorization Deck`): size menu centred above text (was right side), text full width. Copies in `templates/dhammapada/`.
+- `scripts/share_prep.py`: For Bhikkhunī deck + 35 subdecks preset 'Totally not doing'/'Default' -> 'Bhikkhuni P chanting' (backup `backups/share_prep_presets_before.json`).
+- AnkiWeb (user's Edge, logged in; share form = Title ≤60, Tags ≤60 chars, Support Page, Description (markdown + HTML OK, ≤65000), copyright checkbox; limit 20 shares/7 days; re-share from the same deck name updates the listing; share one at a time, wait for "Completed successfully"). Published 2026-12-18, all with Support Page https://github.com/DiamondNg/Anki-Split:
+  - Dhammapada https://ankiweb.net/shared/info/729058415 (prepended "Updated 18th Dec 2026…" + support line; size 129.61 → 86.48 MB).
+  - Bhikkhu https://ankiweb.net/shared/info/782910208 ("Major change planned…" paragraph replaced by "Updated 18th Dec 2026…" + support line; old "Anyone has Bhikkhunī's version of audio…" paragraph still there).
+  - Bhikkhunī Pātimokkha deck https://ankiweb.net/shared/info/427938111 (new).
+  - For Bhikkhunī deck https://ankiweb.net/shared/info/943428416 (new; companion link to 427938111).
+  - Texts: `reviews/ankiweb_share_texts.json`. Bhikkhunī deck's companion line has no link to 943428416 yet (would need a re-share).
+
 ## Audio file restore (2026-12-17)
 - User accidentally overwrote `Bi_SK.mp3` in `H:\My Drive\Pātimokkha audio\Ayya Sudinna - Bhikkhuni Patimokkha\08 Sekhiya - Ayya Sudinna` (folder then had a new `Bi_SK_1_2.mp3`, 59,547 bytes, 10:19 PM). Restored `Bi_SK.mp3` from collection.media (2,793,901 bytes, MD5 1F97B5EFCB165C539EA243592B55F9BA, verified). `Bi_SK_1_2.mp3` left untouched.
 

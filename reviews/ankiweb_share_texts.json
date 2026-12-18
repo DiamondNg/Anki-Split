@@ -1,0 +1,13 @@
+{
+ "support": "https://github.com/DiamondNg/Anki-Split",
+ "dhp_prepend": "Updated 18th Dec 2026: the text-size menu now sits centred above the text, and the Pāli and translation texts use the full width of the screen. Please update if you had downloaded an earlier version.\n\n",
+ "dhp_append": "\n\n<p>Found a mistake or a problem with a card? Please report it on the <a href=\"https://github.com/DiamondNg/Anki-Split\">support page</a> (open an issue there).</p>",
+ "bu_old_paragraph": "Major change and improvement planned for this deck, including massive fields and template change as well as adding the Vibhanga into the full rules. Do come back around Dec 2026 to update again.",
+ "bu_new_paragraph": "Updated 18th Dec 2026: every whole rule now carries its origin story, Vibhaṅga (analysis) and non-offence clauses, in Pāli and English, from SuttaCentral (Pāli root text and Bhikkhu Brahmāli's translation). New card design with collapsible Origin Story / Vibhaṅga / Non-offence sections, a Pāli only / Both / English only switch, and a slim text-size menu. Please update if you had downloaded an earlier version.",
+ "bu_append": "\n\nFound a mistake or a problem with a card? Please report it on the [support page](https://github.com/DiamondNg/Anki-Split) (open an issue there).",
+ "bi_title": "Pali Bhikkhunī Patimokkha Memorizing",
+ "bi_tags": "Pali Pāli Patimokkha Pātimokkha Bhikkhuni Bhikkhunī Vinaya Buddhism Theravada",
+ "tgt_title": "Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī",
+ "tgt_tags": "Pali Pāli Patimokkha Pātimokkha Bhikkhuni Bhikkhunī Vinaya Buddhism Theravada",
+ "note": "Bhikkhunī / For Bhikkhunī descriptions: the HTML drafts from the 2026-12-18 conversation (recommended options + how to study + sources), plus a support-page paragraph; exact submitted text is embedded in the publishing calls and summarised in CLAUDE.md."
+}

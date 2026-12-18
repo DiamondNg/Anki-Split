@@ -4,8 +4,8 @@ This repository is the support page for four Anki shared decks:
 
 - **[Pali Dhammapada Memorization Deck](https://ankiweb.net/shared/info/729058415)** (`Dhammapada Memorization Deck` in Anki) — all 423 Dhammapada verses in Pali with audio, nine English translations and a Chinese translation to choose from, word breakdown, picture, summary and story.
 - **[Pali Bhikkhu Patimokkha Memorizing](https://ankiweb.net/shared/info/782910208)** (`Pali Patimokkha Memorizing Simple` in Anki) — the Bhikkhu Pātimokkha for memorization, long rules split into smaller chunks. Every whole-rule card now also carries the origin story, analysis (Vibhaṅga) and non-offence clauses in Pali and English.
-- **Pali Bhikkhunī Patimokkha Memorizing** — the complete Bhikkhunī Pātimokkha, with origin stories, analysis (Vibhaṅga) and non-offence clauses.
-- **Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī** — the same material arranged for memorization, with long rules split into sentence-sized sub-notes.
+- **[Pali Bhikkhunī Patimokkha Memorizing](https://ankiweb.net/shared/info/427938111)** — the complete Bhikkhunī Pātimokkha, with origin stories, analysis (Vibhaṅga) and non-offence clauses.
+- **[Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī](https://ankiweb.net/shared/info/943428416)** — the same material arranged for memorization, with long rules split into sentence-sized sub-notes.
 
 The three Pātimokkha decks have Pali and English, Pali audio, a text-size selector, and collapsible **Origin Story / Vibhaṅga / Non-offence** sections with a **Pali only / Both / English only** view switch. The two Bhikkhunī decks also have two editions on every card (**Modified Ayyā Sudinnā + Brahmāli (based on PTS)** and **Santipada**), switched with a toggle; the Bhikkhu deck has one version.
 
