@@ -1,12 +1,13 @@
-# Anki Split — Pātimokkha memorizing decks
+# Anki Split — Pali memorization decks (Pātimokkha & Dhammapada)
 
-This repository is the home for three Anki shared decks:
+This repository is the support page for four Anki shared decks:
 
+- **[Pali Dhammapada Memorization Deck](https://ankiweb.net/shared/info/729058415)** (`Dhammapada Memorization Deck` in Anki) — all 423 Dhammapada verses in Pali with audio, nine English translations and a Chinese translation to choose from, word breakdown, picture, summary and story.
 - **[Pali Bhikkhu Patimokkha Memorizing](https://ankiweb.net/shared/info/782910208)** (`Pali Patimokkha Memorizing Simple` in Anki) — the Bhikkhu Pātimokkha for memorization, long rules split into smaller chunks. Every whole-rule card now also carries the origin story, analysis (Vibhaṅga) and non-offence clauses in Pali and English.
 - **Pali Bhikkhunī Patimokkha Memorizing** — the complete Bhikkhunī Pātimokkha, with origin stories, analysis (Vibhaṅga) and non-offence clauses.
 - **Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī** — the same material arranged for memorization, with long rules split into sentence-sized sub-notes.
 
-All three decks have Pali and English, Pali audio, a text-size selector, and collapsible **Origin Story / Vibhaṅga / Non-offence** sections with a **Pali only / Both / English only** view switch. The two Bhikkhunī decks also have two editions on every card (**Modified Ayyā Sudinnā + Brahmāli (based on PTS)** and **Santipada**), switched with a toggle; the Bhikkhu deck has one version.
+The three Pātimokkha decks have Pali and English, Pali audio, a text-size selector, and collapsible **Origin Story / Vibhaṅga / Non-offence** sections with a **Pali only / Both / English only** view switch. The two Bhikkhunī decks also have two editions on every card (**Modified Ayyā Sudinnā + Brahmāli (based on PTS)** and **Santipada**), switched with a toggle; the Bhikkhu deck has one version.
 
 ## Found an error or problem? Please report it
 
@@ -20,11 +21,11 @@ You will need a free GitHub account. Before reporting, please make sure you are 
 
 The more of these details you can give, the easier it is to find and fix the problem:
 
-1. **Which deck** — `Pali Bhikkhu Patimokkha Memorizing`, `Pali Bhikkhunī Patimokkha Memorizing` or `Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī`.
-2. **Which card / note** — the **`noID`** shown at the top of the card (for example `VIN PAT PC 5` in the Bhikkhu deck, `BI VIN PAT PC 155` or `BI VIN PAT BI PC 155` in the Bhikkhunī decks), and the rule name/number if shown.
+1. **Which deck** — `Pali Dhammapada Memorization Deck`, `Pali Bhikkhu Patimokkha Memorizing`, `Pali Bhikkhunī Patimokkha Memorizing` or `Pali Bhikkhunī Patimokkha Memorizing for Bhikkhunī`.
+2. **Which card / note** — the **`noID`** shown at the top of the card (for example `dhp24:344` in the Dhammapada deck, `VIN PAT PC 5` in the Bhikkhu deck, `BI VIN PAT PC 155` or `BI VIN PAT BI PC 155` in the Bhikkhunī decks), and the verse / rule name and number if shown.
 3. **Which side** — Pali → English or English → Pali.
-4. **Which part of the card** — the rule text itself, or the Origin Story / Vibhaṅga / Non-offence section (and whether in the Pali or the English column).
-5. **Which edition** (Bhikkhunī decks only) — the edition selected with the toggle: **Modified Ayyā Sudinnā + Brahmāli (based on PTS)** or **Santipada**.
+4. **Which part of the card** — the verse / rule text itself, or a supplementary section (Dhammapada: translation, word breakdown, picture, summary, story; Pātimokkha: Origin Story / Vibhaṅga / Non-offence, and whether in the Pali or the English column).
+5. **Which version** — Dhammapada: the translator selected in the menu (e.g. Bhikkhu Ṭhānissaro, Bhikkhu Sujato, 中文) and whether the *Alternative Version* was shown; Bhikkhunī decks: the edition selected with the toggle, **Modified Ayyā Sudinnā + Brahmāli (based on PTS)** or **Santipada**.
 6. **What is wrong** — quote the exact text if you can, and say what you expected instead. For audio problems, say which rule/audio it is and whether the audio is missing, wrong, or does not play (and whether it happens on autoplay, when clicking replay, or when switching edition).
 7. **Anki version and device** — desktop (Windows/macOS/Linux), AnkiMobile or AnkiDroid, and the Anki version number.
 8. **Screenshots** — if possible, drag and drop a screenshot of the card into the issue. If an error message or popup appears, please include its full text.
@@ -43,7 +44,7 @@ Please do not include personal or private information, and do not upload your wh
 
 | Folder / file | What it is |
 | --- | --- |
-| `templates/` | Anki note type card templates (HTML), styling (CSS) and deck-option snapshots; `templates/bhikkhu/` = Bhikkhu deck |
+| `templates/` | Anki note type card templates (HTML), styling (CSS) and deck-option snapshots; `templates/bhikkhu/` = Bhikkhu deck, `templates/dhammapada/` = Dhammapada deck |
 | `scripts/` | Helper scripts used to build, check and sync the deck data |
 | `reviews/` | Review and audit reports for the deck contents |
 | `backups/` | JSON backups of fields before corrections were applied |
@@ -51,6 +52,8 @@ Please do not include personal or private information, and do not upload your wh
 | `CLAUDE.md`, `memory.md` | Working notes and change history for the project |
 
 ## Sources and credits
+
+- **Dhammapada deck:** Pali verses with audio; English translations by Bhikkhu Ṭhānissaro, Bhikkhu Sujato, Bhikkhu Suddhāso, Bhikkhu Ānandajoti, Ācāriya Buddharakkhita, Nārada Mahāthera, Peter Feldmeier and Weragoda Sarada Mahāthera; Chinese translation by Bhikkhu Zhi Yun; full credits on the deck's AnkiWeb page.
 
 - **Bhikkhu deck rule text:** Ñāṇatusita's *Bhikkhupātimokkha* ([text](https://github.com/sasanarakkha/nanatusita-patimokkha/releases)); English mostly from [*The Bhikkhu Pātimokkha: a word-by-word translation* by Bhikkhu Ñāṇatusita](https://bps.lk/olib/bp/bp627s_Nyanatusita_Bhikkhu-Patimokkha-Translation.pdf); audio by Bhante Ariyadhammika Mahāthera; built on earlier work by monks at Sasanarakkha Buddhist Sanctuary (SBS).
 - **Bhikkhunī decks Pali:** Chaṭṭha Saṅgāyana edition (via SuttaCentral).
