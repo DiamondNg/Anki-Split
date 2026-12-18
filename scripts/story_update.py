@@ -138,6 +138,8 @@ def update_field(value, bil):
                 ok = (best >= 0.75 and 0.7 <= lr <= 1.4) or (best >= 0.6 and max(la, lb) <= 60)
             else:
                 ok = False
+            if ok and re.search(r'is finished\.?[”’"]*$', A[i]):
+                ok = False   # user 2026-12-18: keep the deck's '… is finished.' wording (closer to the Pali)
             if ok and A[i] != B[bj]:
                 # resegmentation guard: words dropped from the deck paragraph that now sit in a
                 # neighbouring bilara segment mean SuttaCentral re-split the text -> leave it
