@@ -1,6 +1,6 @@
 # Story fields vs bilara-data — preview
 
-Notes with story fields compared: 535. English field updates: 0 fields (0 paragraphs). Pali differences (report only): 2 fields (2 paragraphs).
+Notes with story fields compared: 534. English field updates: 0 fields (0 paragraphs). Pali differences (report only): 2 fields (2 paragraphs).
 
 
 ## English (to be updated)
