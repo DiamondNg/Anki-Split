@@ -123,7 +123,8 @@ Last updated: 2026-12-17
   - Bhikkhu https://ankiweb.net/shared/info/782910208 ("Major change planned…" paragraph replaced by "Updated 18th Dec 2026…" + support line; old "Anyone has Bhikkhunī's version of audio…" paragraph still there).
   - Bhikkhunī Pātimokkha deck https://ankiweb.net/shared/info/427938111 (new).
   - For Bhikkhunī deck https://ankiweb.net/shared/info/943428416 (new; companion link to 427938111).
-  - Texts: `reviews/ankiweb_share_texts.json`. Bhikkhunī deck's companion line has no link to 943428416 yet (would need a re-share).
+  - Texts: `reviews/ankiweb_share_texts.json`.
+  - Re-shared 2026-12-18 (user request; 10/20 weekly shares used): Bhikkhu — "Audio work is almost completed. Version 12th Aug 2026 …" paragraph removed (so "Updated 18th Dec 2026" is first), "Anyone has Bhikkhunī's version of audio…" replaced by links to 427938111 + 943428416; Bhikkhunī — companion line links 943428416; For Bhikkhunī — added "Prefer each rule as one whole card…? See the companion deck <a 427938111>" after the opening paragraph (bottom companion link kept). Verified on public pages.
 
 ## Audio file restore (2026-12-17)
 - User accidentally overwrote `Bi_SK.mp3` in `H:\My Drive\Pātimokkha audio\Ayya Sudinna - Bhikkhuni Patimokkha\08 Sekhiya - Ayya Sudinna` (folder then had a new `Bi_SK_1_2.mp3`, 59,547 bytes, 10:19 PM). Restored `Bi_SK.mp3` from collection.media (2,793,901 bytes, MD5 1F97B5EFCB165C539EA243592B55F9BA, verified). `Bi_SK_1_2.mp3` left untouched.
