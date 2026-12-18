@@ -109,7 +109,7 @@ for (deck, noid), flds in cur.items():
         vp = flds[fv].split(BR)
         move, keep = [], []
         for p in vp:
-            n = su.norm(su.unwrap(p)[0])
+            n = su.norm(su.unwrap(su.PREF.sub('', p))[0])
             if n in story_txt and n not in set(su.norm(x) for x in flds[fs].split(BR)):
                 move.append((story_txt[n], p))
             elif n in heads:
@@ -141,7 +141,8 @@ for (deck, noid), flds in cur.items():
         bil = [c[1] for c in cls if c[1]]
         B = [su.norm(x) for x in bil]
         pars = flds[f].split(BR)
-        A = [su.norm(su.unwrap(p)[0]) for p in pars]
+        A = [su.norm(su.unwrap(su.PREF.sub('', p))[0]) for p in pars]
+        B = [su.norm(su.PREF.sub('', x)) for x in bil]
         sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             if op != 'replace' or (i2 - i1) != (j2 - j1): continue   # strictly one-to-one blocks
@@ -150,10 +151,12 @@ for (deck, noid), flds in cur.items():
                 if FIN.search(a) or re.match(r'\(\d+\)', b): continue
                 r = difflib.SequenceMatcher(None, a.split(), b.split(), autojunk=False).ratio()
                 if r < 0.45: continue
-                inner, wrapped = su.unwrap(pars[i1 + x])
+                pref = (su.PREF.match(pars[i1 + x]).group(1) if su.PREF.match(pars[i1 + x]) else '')
+                inner, wrapped = su.unwrap(pars[i1 + x][len(pref):])
                 if re.search(r'<(?!/?i[ >])', inner): continue
                 nb = bil[j1 + x].strip().replace("<i lang='pi' translate='no'>", '<i lang="pi" translate="no">')
-                pars[i1 + x] = f'<b>{nb}</b>' if wrapped else nb
+                nb = su.PREF.sub('', nb)
+                pars[i1 + x] = pref + (f'<b>{nb}</b>' if wrapped else nb)
                 log.append((2, deck, noid, f, f'{inner}  →  {nb}'))
         flds[f] = BR.join(pars)
 

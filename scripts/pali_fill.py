@@ -29,10 +29,10 @@ def is_heading(key):
 
 def fill(value, segs):
     pars = value.split('<br><br>')
-    A = [su.norm(su.unwrap(p)[0]) for p in pars]
+    A = [su.norm(su.unwrap(su.PREF.sub('', p))[0]) for p in pars]   # ignore SK rule numbers
     pool = [(k, p) for k, e, p in segs if p]
     seg_index = {k: n for n, (k, e, p) in enumerate(segs)}
-    B = [su.norm(p) for k, p in pool]
+    B = [su.norm(su.PREF.sub('', p)) for k, p in pool]
     # map each deck paragraph to the bilara position of an exact match (in order)
     sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
     pos = {}

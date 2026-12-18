@@ -116,9 +116,14 @@ def norm(x):
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', html.unescape(x))).strip()
 
 SKIPPED = []
+PREF = re.compile(r'^(\d+\.\s+)')
 def update_field(value, bil):
     """Return (new_value, [(old_par, new_par)], n_unmatched)."""
     pars = value.split('<br><br>')
+    # Sekhiya grouped notes number each rule's block ("1. …"); compare without it, keep it
+    prefs = [(PREF.match(p).group(1) if PREF.match(p) else '') for p in pars]
+    pars = [p[len(x):] for p, x in zip(pars, prefs)]
+    bil = [PREF.sub('', x) for x in bil]
     A = [norm(unwrap(p)[0]) for p in pars]
     B = [norm(x) for x in bil]
     sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
@@ -166,7 +171,7 @@ def update_field(value, bil):
                 unmatched += 1
                 if bj is not None and best >= 0.5 and A[i] != B[bj]:
                     SKIPPED.append((pars[i], bil[bj]))
-    return '<br><br>'.join(new), changes, unmatched
+    return '<br><br>'.join(x + p for x, p in zip(prefs, new)), changes, unmatched
 
 # ---------------------------------------------------------------- main
 def main():

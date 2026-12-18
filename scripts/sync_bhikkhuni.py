@@ -109,6 +109,20 @@ def _pair_alt_eng_second(text):
     return t
 
 
+def _sk_endings(text):
+    """Un-numbered segments (Santipada group endings such as 'Part One: The 26 Dealing with
+    Proper Behavior' after rule 26) keyed by the preceding rule number."""
+    out, last = {}, None
+    for seg in re.split(r'\s*<br><br>\s*', (text or '').strip()):
+        seg = seg.strip()
+        m = re.match(r'^(\d+)\.\s', seg)
+        if m:
+            last = int(m.group(1))
+        elif seg and last is not None:
+            out[last] = (out[last] + '<br><br>' + seg) if last in out else seg
+    return out
+
+
 def recompose_sk(source, target):
     """Rebuild the target's SK composites / individuals / pairs from the SOURCE
     SK range notes, so edits to a source range (e.g. SK 31-35) flow into the
@@ -128,6 +142,7 @@ def recompose_sk(source, target):
         am  = _parse_sk_alt(vals['Alternative version'])
         em  = _parse_sk_numbered(vals['English'])
         aem = _parse_sk_numbered(vals['Alternative English'])
+        aen = _sk_endings(vals['Alternative English'])
         for n in range(lo, hi + 1):
             rd[n] = {
                 'Pali':                pm.get(n, ''),
@@ -137,6 +152,7 @@ def recompose_sk(source, target):
                 'alt_ending':          am.get(n, {}).get('ending', ''),
                 'English':             em.get(n, ''),
                 'Alternative English': aem.get(n, ''),
+                'alt_eng_ending':      aen.get(n, ''),
             }
 
     sk0   = {f: raw_val(source['BI VIN PAT SK 0'], f) for f in SK_FIELDS} if 'BI VIN PAT SK 0' in source else None
@@ -155,8 +171,9 @@ def recompose_sk(source, target):
         result = {f: '<br><br>'.join(c[f] for c in comps if c[f]) for f in SK_FIELDS}
         # Alternative version: rebuild per-rule so go/sit pairs are fully expanded.
         alt_parts = []
-        if a == 0 and sk0 and sk0.get('Alternative version'):
-            alt_parts.append(sk0['Alternative version'])
+        # SK 0's Alternative version is empty (card falls back to Pali); keep the opening line
+        if a == 0 and sk0 and (sk0.get('Alternative version') or sk0.get('Pali')):
+            alt_parts.append(sk0.get('Alternative version') or sk0['Pali'])
         for n in range(max(a, 1), b + 1):
             if n in rd:
                 full = rd[n].get('alt_full', '')
@@ -172,8 +189,9 @@ def recompose_sk(source, target):
     def individual(n):
         r = rd[n]
         alt = r['alt_text'] + (f"<br><br>{r['alt_ending']}" if r.get('alt_ending') else '')
+        ae = r['Alternative English'] + (f"<br><br>{r['alt_eng_ending']}" if r.get('alt_eng_ending') else '')
         return {'Pali': r['Pali'], 'Alternative version': alt,
-                'English': r['English'], 'Alternative English': r['Alternative English']}
+                'English': r['English'], 'Alternative English': ae}
 
     def pair(n, n2):
         r1, r2 = rd[n], rd[n2]
@@ -185,7 +203,9 @@ def recompose_sk(source, target):
                 r1['alt_full'], r1.get('alt_ending', ''),
                 r2['alt_full'], r2.get('alt_ending', '')) if x),
             'English':             f"{n}. {r1['English']}<br><br>{n2}. {r2['English']}",
-            'Alternative English': f"{n}. {ae1}<br><br>{n2}. {ae2}",
+            'Alternative English': '<br><br>'.join(x for x in (
+                f"{n}. {ae1}", r1.get('alt_eng_ending', ''),
+                f"{n2}. {ae2}", r2.get('alt_eng_ending', '')) if x),
         }
 
     updates = []
