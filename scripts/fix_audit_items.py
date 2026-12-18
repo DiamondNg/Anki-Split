@@ -42,8 +42,8 @@ for deck, notes, pre in (('source', s, 'BI VIN PAT '), ('target', t, 'BI VIN PAT
 #     (like the other For Bhikkhunī SK range notes); see clear_bi_sk11_20_story.py.
 # 3
 v = t['BI VIN PAT BI SK 0-10']['Alternative version']
-assert not v.startswith('Ime kho')
-stage('target', t, 'BI VIN PAT BI SK 0-10', 'Alternative version', OPEN + '<br><br>' + v)
+if not v.startswith('Ime kho'):   # already fixed otherwise
+    stage('target', t, 'BI VIN PAT BI SK 0-10', 'Alternative version', OPEN + '<br><br>' + v)
 # 4
 for deck, notes in (('source', s), ('target', t)):
     for k, n in notes.items():
